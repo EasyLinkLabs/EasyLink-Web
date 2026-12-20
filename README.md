@@ -6,8 +6,14 @@ EasyLink 易连的简体中文项目介绍页。首页提供安卓和 Windows �
 
 直接打开 `index.html` 即可本地浏览，也可以在当前目录运行 `python3 -m http.server 8080 --bind 127.0.0.1` 后访问 http://127.0.0.1:8080/ 。
 
-页面只使用 HTML、CSS 和两份本地 SVG，无需安装前端依赖或联网加载外部资源。发布前请同步核对 [主应用](https://github.com/EasyLinkLabs/EasyLink) 和 [开发计划](https://github.com/EasyLinkLabs/EasyLink-Docs) 的实际状态。
+页面只使用 HTML、CSS 和本地图片，无需安装前端依赖或联网加载外部资源。发布前请同步核对 [主应用](https://github.com/EasyLinkLabs/EasyLink) 和 [开发计划](https://github.com/EasyLinkLabs/EasyLink-Docs) 的实际状态。
+
+导航栏和浏览器标签页共用 `mark.svg`。更新图标时，用 Inkscape 导出 iOS 主屏幕图标，并将 `index.html` 中三处图标的 `?v=` 参数改为新 SVG 的 SHA-256 前八位，避免命中旧缓存。
+
+```sh
+inkscape mark.svg -w 180 -b '#086557' -y 1 --export-png-color-mode=RGB_8 -o apple-touch-icon.png
+```
 
 ## GitHub Pages
 
-[官网](https://easylinklabs.github.io/EasyLink-Web/) 使用 [Pages 工作流](https://github.com/EasyLinkLabs/EasyLink-Web/actions/workflows/pages.yml) 部署。在 main 更新首页、样式或 SVG 会自动发布，也可以在 Actions 手动运行。新增资源时请同步更新工作流的发布文件清单与触发路径。站内资源保持相对路径，以兼容项目子目录。
+[官网](https://easylinklabs.github.io/EasyLink-Web/) 使用 [Pages 工作流](https://github.com/EasyLinkLabs/EasyLink-Web/actions/workflows/pages.yml) 部署。在 main 更新首页、样式、SVG 或主屏幕图标会自动发布，也可以在 Actions 手动运行。新增资源时请同步更新工作流的发布文件清单与触发路径。站内资源保持相对路径，以兼容项目子目录。

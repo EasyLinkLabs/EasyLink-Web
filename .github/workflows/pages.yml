@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'style.css'
       - '*.svg'
+      - 'apple-touch-icon.png'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -32,7 +33,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir _site
-          cp index.html style.css mark.svg transfer.svg _site/
+          cp index.html style.css mark.svg transfer.svg apple-touch-icon.png _site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
