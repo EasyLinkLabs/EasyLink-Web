@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" stroke="#102f2d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <clipPath id="screen"><rect x="160" y="170" width="343" height="206" rx="9"/></clipPath>
+    <clipPath id="photo"><rect x="16" y="45" width="114" height="108" rx="10"/></clipPath>
+    <g id="mountains" stroke="none">
+      <rect width="360" height="210" fill="#c1e6e3"/>
+      <circle cx="208" cy="86" r="53" fill="#ffbc62"/>
+      <path d="M0 141 104 52 180 126 239 158 302 125 360 143V210H0" fill="#69b6a6"/>
+      <path d="m71 80 33-28 40 39-28-12-13 10-12-13" fill="#fffeef"/>
+      <path d="M0 112q80-23 197 49l163 17v32H0" fill="#268a78"/>
+      <path d="M0 195Q113 150 206 137T360 79V210H0" fill="#b1e594"/>
+      <path d="M0 210Q143 204 206 164T360 104V210" fill="#0c655a"/>
+      <path d="M0 210Q143 204 206 164" fill="none" stroke="#a9e9ba" stroke-width="2"/>
+      <path d="M236 40q13 0 18 9 4-9 18-9m-10 23q8 0 12 6 3-6 11-6" stroke="#102f2d" stroke-width="3" fill="none"/>
+    </g>
+    <path id="star" d="M0-19Q2-2 17 0 2 2 0 19-2 2-17 0-2-2 0-19Z"/>
+  </defs>
+  <path d="M537 360C593 219 491 28 313 39S-12 210 77 350Q137 440 298 440T537 360" fill="#dcf1de" stroke="none"/>
+  <ellipse cx="310" cy="432" rx="280" ry="24" fill="#c7ded1" stroke="none"/>
+  <path d="M111 250C-24-38 310 54 206 151S186 24 346 72" stroke-dasharray="7 10" stroke-width="3" fill="none"/>
+  <g transform="translate(306 54) rotate(-11)">
+    <path d="m0 0 137-5-82 91-8-44Z" fill="#ffb44d"/>
+    <path d="M0 0l137-5-90 47Z" fill="#ffde94"/>
+    <path d="m137-5-74 54-8 37 35-28" fill="#e67f34"/>
+    <path d="M63 49l74-54-28 87Z" fill="#ffcf72"/>
+  </g>
+  <use href="#star" x="108" y="151" fill="#ffce72"/>
+  <use href="#star" x="493" y="89" fill="#b4eea1"/>
+  <use href="#star" x="561" y="334" fill="#ffca73"/>
+  <g transform="rotate(2 326 285)">
+    <rect x="142" y="146" width="379" height="260" rx="23" fill="#193d3c"/>
+    <rect x="160" y="170" width="343" height="206" rx="9" fill="#c1e6e3"/>
+    <g clip-path="url(#screen)"><use href="#mountains" x="160" y="170"/></g>
+    <circle cx="332" cy="158" r="3" fill="#d1e6da" stroke="none"/>
+    <path d="M102 390h457v7q0 20-26 20H127q-25 0-25-20Z" fill="#ecf4ea"/>
+    <path d="M282 390h99q-2 12-13 12h-74q-10 0-12-12Z" fill="#8caaa4"/>
+  </g>
+  <g transform="translate(41 193) rotate(-9 73 124)">
+    <rect x="0" y="0" width="146" height="255" rx="26" fill="#0e574f"/>
+    <rect x="-3" y="-4" width="144" height="253" rx="24" fill="#fffcf1"/>
+    <rect x="50" y="8" width="36" height="7" rx="3" fill="#102f2d" stroke="none"/>
+    <g transform="translate(-4 -5)">
+      <g clip-path="url(#photo)"><use href="#mountains" transform="translate(-5 45) scale(.52)"/></g>
+      <rect x="16" y="45" width="114" height="108" rx="10" stroke-width="3" fill="none"/>
+      <path d="M19 175h108m-108 11h61" stroke="#9cbcb3" stroke-width="5"/>
+      <rect x="15" y="203" width="115" height="30" rx="15" fill="#086557" stroke="none"/>
+      <path d="M72 226v-16m-7 7 7-7 7 7" stroke="white" stroke-width="3" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(483 221) rotate(9)">
+    <rect x="-13" y="-56" width="94" height="81" rx="20" fill="#d7d8f9"/>
+    <rect x="6" y="-33" width="38" height="34" rx="8" fill="#fffef2"/>
+    <path d="m44-21 17-11V0L44-11Z" fill="#fffef2"/>
+  </g>
+  <g transform="translate(242 386) rotate(-5)">
+    <rect x="-37" y="-30" width="120" height="60" rx="30" fill="#ffcf77"/>
+    <path d="M-14-4v8M-2-11v22M10-6V6M22-17v34M34-11v22M46-5V5M58-2v4" fill="none" stroke-width="5"/>
+  </g>
+</svg>
