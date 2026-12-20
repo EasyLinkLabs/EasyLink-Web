@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EasyLink 易连 · 安卓和 Windows 文件互传</title>
-  <meta name="description" content="下载 EasyLink 文件互传预览版。在同一局域网内，让安卓手机和 Windows 电脑互传照片、视频和文档。">
+  <title>EasyLink 易连 · 文件互传与手机音视频预览</title>
+  <meta name="description" content="下载 EasyLink 易连测试版。在局域网内互传文件，在 Windows 电脑上预览安卓手机的画面和声音。">
   <meta name="theme-color" content="#fafbf5">
   <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0f8425b9">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
@@ -14,7 +14,8 @@
   <header class="wrap">
     <a class="brand" href="./" aria-label="EasyLink 易连首页"><img src="mark.svg?v=0f8425b9" width="40" height="40" alt="">EasyLink<span>易连</span></a>
     <nav aria-label="主导航">
-      <a href="#how">怎么用</a>
+      <a href="#how">传文件</a>
+      <a href="#media">音视频</a>
       <a href="#status">安装须知</a>
       <a class="wide repo" href="https://github.com/EasyLinkLabs/EasyLink">项目源码 <span aria-hidden="true">↗</span></a>
     </nav>
@@ -22,9 +23,9 @@
   <main>
     <section class="hero wrap" id="download" aria-labelledby="headline">
       <div>
-        <div class="eyebrow">文件互传 · 早期预览版</div>
+        <div class="eyebrow">Android + Windows · 测试版</div>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
-        <p>手机和电脑各装一次易连，连到同一个局域网，就能互传照片、视频和文档。</p>
+        <p>两端各装一次易连，在同一局域网里互传文件。还能在电脑上预览手机的画面和声音。</p>
         <div class="downloads">
           <a class="button android" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
             <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
@@ -49,7 +50,7 @@
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">第一次传文件</h2>
-        <p>两台设备都打开易连。手机和电脑都能发，也都能收。</p>
+        <p>手机和电脑都能发，也都能收。传文件和音视频共享需要分别确认。</p>
         <div class="features">
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M16 10v12m-5-5 5 5 5-5"/></svg>
@@ -59,7 +60,7 @@
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 26H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v4"/><circle cx="21" cy="21" r="5"/><path d="m25 25 4 4"/></svg>
             <h3>2. 选择文件和设备</h3>
-            <p>在另一台设备上点「选择文件」，选好后点「查找设备」，再点刚才记下的名称。</p>
+            <p>在另一端点「选择文件」。也可以将文件拖进电脑端，或从安卓相册分享给易连。选好后会自动查找，点对方设备名。</p>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 7v8q0 9 12 14 12-5 12-14V7ZM10 15l4 4 8-8"/></svg>
@@ -67,6 +68,56 @@
             <p>确认发送弹窗里的指纹与接收端的本机指纹完全一致，点「发送」，再到接收端点「接收」。</p>
           </article>
         </div>
+        <div class="help">
+          <details>
+            <summary>手机找不到接收设备？</summary>
+            <p>请确认两端在同一网络。接收端点「显示收件码」，安卓手机选好文件后点「扫码发送」。收件码两分钟内有效。访客网络可能会禁止设备互访，请尝试换用同一个手机热点。</p>
+          </details>
+          <details>
+            <summary>传到一半断了怎么办？</summary>
+            <p>传输时可以查看进度。如果连接中断，先核对对方已经收到的文件。重试只会重传尚未确认的文件，未传完的文件会从头发送。</p>
+          </details>
+          <details>
+            <summary>收到的文件在哪里？</summary>
+            <p>在安卓端的「收件箱」里可以打开文件，或点「另存为」存到其他目录。Windows 端接收时可以选择保存位置。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap preview" id="media" aria-labelledby="preview-title">
+      <svg class="preview-art" viewBox="0 0 420 340" fill="none" stroke="#102f2d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="205" cy="169" r="156" fill="#dcf1de" stroke="none"/>
+        <ellipse cx="199" cy="298" rx="173" ry="13" fill="#c7ded1" stroke="none"/>
+        <path d="m112 154 212 61q-44 48-13 68l19 6v7H191v-7l19-6q28-17 0-62" fill="#aad5c3"/>
+        <rect x="94" y="62" width="293" height="183" rx="18" fill="#22403e"/>
+        <rect x="106" y="74" width="269" height="157" rx="8" fill="#bde5dd"/>
+        <circle cx="242" cy="154" r="55" fill="#ffcf72"/>
+        <g stroke-width="4" transform="translate(242 154)">
+          <rect x="-14" y="-32" width="28" height="44" rx="14" fill="#fffcf2"/>
+          <path d="M-24-1a24 24 0 0 0 48 0M0 23v11m-12 0h24M-79-5V5M-68-13V13M-90-11V11M79-5V5M68-13V13M90-11V11"/>
+        </g>
+        <g transform="translate(28 121) rotate(-8 54 92)">
+          <rect width="107" height="179" rx="19" fill="#195749"/>
+          <rect x="-4" y="-4" width="106" height="178" rx="18" fill="#fffcf2"/>
+          <path d="M39 8h20M37 161h24" stroke-width="5"/>
+          <circle cx="49" cy="82" r="38" fill="#d7d8f9"/>
+          <rect x="27" y="68" width="33" height="28" rx="6" fill="#fffcf2"/>
+          <path d="m60 78 12-9v25l-12-9Z" fill="#fffcf2"/>
+        </g>
+        <path d="M56 86q-4-65 112-50m-15-13 15 13-16 10" stroke="#086557" stroke-dasharray="6 9"/>
+        <path d="M153 23l15 13-16 10" stroke="#086557"/>
+        <path d="M357 257q2 17 16 18-14 1-16 18-2-17-16-18 14-1 16-18Z" fill="#ffcf72"/>
+      </svg>
+      <div>
+        <div class="eyebrow">音视频预览 · 试验功能</div>
+        <h2 id="preview-title">在电脑上预览手机画面和声音</h2>
+        <p>目前仅支持在易连内预览，会议软件还不能直接使用手机摄像头和麦克风。</p>
+        <ol>
+          <li>两端打开「音视频预览」。电脑点「允许手机配对」，安卓手机点「查找电脑」。</li>
+          <li>核对两端的配对码。手机选摄像头、麦克风或两者，再点「提交预览请求」。只用麦克风时，无需扫码或开启相机。</li>
+          <li>确认号码一致后，电脑允许预览，手机点「配对码一致，开始共享」。电脑默认不外放，戴上耳机后可开启试听。</li>
+        </ol>
+        <p>共享时请保持手机页面在前台，退出预览或切到后台会停止共享。</p>
       </div>
     </section>
     <section class="wrap progress" id="status" aria-labelledby="progress-title">
@@ -75,7 +126,7 @@
         <p>请在可信的局域网内试用，并保留原文件。遇到系统安全警告时，请勿关闭安全防护。</p>
         <p><strong>Android 7.0 及以上（64 位）</strong>　临时签名可能变化，导致新版无法覆盖安装。卸载旧版前，请先把收到的文件备份到应用之外。</p>
         <p><strong>Windows x64</strong>　安装包尚未签名，系统可能提示无法验证发布者。</p>
-        <p>当前预览版仅提供文件互传。Mac 版、iPhone 版、安卓摄像头和麦克风共享仍在计划中。</p>
+        <p>仍在验证不同机型间的传输和预览效果。Mac 和 iPhone 暂未提供安装包。</p>
       </div>
       <a class="button" href="#download">返回下载 <span aria-hidden="true">↑</span></a>
     </section>
