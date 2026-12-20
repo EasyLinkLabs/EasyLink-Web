@@ -31,7 +31,19 @@ p { color: var(--muted); font-size: 16px; line-height: 1.85; }
 .hero p { max-width: 24em; font-size: clamp(16px,1.45vw,19px); }
 .button { justify-content: center; gap: 18px; padding: 15px 24px; width: fit-content; background: var(--green); color: #fff; border-radius: 36px; white-space: nowrap; }
 .button:hover { background: #0b493f; color: white; text-decoration: none; }
-.hero .button { margin-top: 32px; }
+.downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; gap: 12px; margin: 28px 0 13px; }
+.downloads .button { justify-content: start; gap: 12px; padding: 15px 20px; width: auto; border-radius: 18px; font-size: 18px; line-height: 1.2; }
+.downloads small { display: block; font-size: 13px; margin-top: 4px; font-weight: 500; }
+.platform { width: 31px; fill: currentColor; }
+.android .platform { color: #c4f1ab; }
+.windows { background: #203c50; }
+.windows:hover { background: #102936; }
+.windows .platform { color: #c1e8ff; }
+.arrow { margin-left: auto; width: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.hero .notice { font-size: 14px; max-width: 100%; }
+.notice a { color: var(--green); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+strong { color: var(--ink); }
+.progress p + p { margin-top: 12px; }
 .hero-art { width: 100%; height: auto; }
 #how { padding: 64px 0 74px; background: #eef4ec; }
 h2 { font-size: clamp(25px, 2.65vw, 35px); margin-bottom: 10px; letter-spacing: -.03em; }
@@ -54,10 +66,10 @@ footer { font-size: 14px; padding: 26px 0; border-top: 1px solid var(--line); co
   nav { font-size: 14px; gap: 13px; }
   .repo { padding: 8px 12px; }
   .hero, .features { grid-template-columns: 1fr; }
-  .hero { padding: 38px 0 24px; }
+  .hero { padding: 24px 0; }
   h1 { font-size: clamp(34px,11vw,54px); margin: 16px 0; }
   .hero p { max-width: 30em; }
-  .hero .button { margin-top: 22px; padding: 12px 21px; }
+  .downloads { margin: 20px 0 12px; }
   .hero-art { max-width: 460px; margin: 16px auto 0; }
   #how, .progress { padding: 42px 0; }
   .features { margin-top: 32px; gap: 26px; }
@@ -66,7 +78,16 @@ footer { font-size: 14px; padding: 26px 0; border-top: 1px solid var(--line); co
   h3 { margin: 0 0 4px; font-size: 19px; }
   .progress { align-items: flex-start; flex-direction: column; gap: 22px; }
 }
+@media (min-width: 761px) and (max-width: 990px), (max-width: 460px) {
+  .downloads { gap: 9px; }
+  .downloads .button { gap: 9px; padding: 14px 12px; font-size: 16px; border-radius: 15px; }
+  .platform { width: 26px; }
+  .arrow { width: 17px; }
+}
 @media (max-width: 365px) {
+  .downloads .button { justify-content: center; padding: 12px 6px; font-size: 15px; }
+  .arrow { display: none; }
+  footer { font-size: 12px; }
   nav { gap: 8px; font-size: 13px; }
   .repo { padding: 8px; }
   .brand { font-size: 19px; }
