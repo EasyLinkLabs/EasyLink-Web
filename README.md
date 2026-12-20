@@ -1,6 +1,6 @@
 # EasyLink-Web
 
-EasyLink 易连的简体中文项目介绍页。内容介绍计划中的使用方式和当前进展，项目暂未提供安装包。
+EasyLink 易连的简体中文项目介绍页。内容介绍计划中的使用方式和当前进展，APK 和 Windows 测试包由主应用仓库的 GitHub Actions 构建。
 
 直接打开 `index.html` 即可本地浏览，也可以在当前目录运行 `python3 -m http.server 8080 --bind 127.0.0.1` 后访问 http://127.0.0.1:8080/ 。
 
