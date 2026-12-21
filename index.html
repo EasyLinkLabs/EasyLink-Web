@@ -25,9 +25,9 @@
       <div>
         <div class="eyebrow">Android + Windows · 测试版</div>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
-        <p>两端各装一次易连，在同一局域网里互传文件。还能在电脑上预览手机的画面和声音。</p>
+        <p>两端都装好易连，无需登录。在同一局域网里互传文件，还能在电脑上预览手机的画面和声音。</p>
         <div class="downloads">
-          <a class="button android" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
+          <a class="button android" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
             <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
               <path fill-rule="evenodd" d="M1 23a15 15 0 0 1 30 0ZM10 18a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Zm15 0a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z"/>
               <path d="M10 11 6 4m16 7 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -35,7 +35,7 @@
             <span>Android <small>下载 APK</small></span>
             <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
-          <a class="button windows" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
+          <a class="button windows" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
             <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
               <path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/>
             </svg>
@@ -43,44 +43,54 @@
             <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
         </div>
-        <p class="notice">安卓包使用临时签名，Windows 包未签名。<a href="#status">安装须知</a></p>
+        <p class="notice">
+          <span id="android-note">安卓为临时签名，<strong>升级前先另存收件箱文件。</strong></span><br>
+          <span id="windows-note">Windows 安装包未签名。</span><a href="#status">安装与升级须知</a>
+        </p>
       </div>
       <img class="hero-art" src="transfer.svg" alt="一架纸飞机把山间日出的照片从手机送到电脑。" width="600" height="500">
     </section>
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">第一次传文件</h2>
-        <p>手机和电脑都能发，也都能收。传文件和音视频共享需要分别确认。</p>
+        <p>两台设备连上同一个 Wi-Fi 或手机热点，电脑也可以用网线接入同一路由器。收发文件时请保持易连在前台。</p>
         <div class="features">
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M16 10v12m-5-5 5 5 5-5"/></svg>
             <h3>1. 允许接收</h3>
-            <p>在要接收文件的设备上打开「允许接收文件」，记下本机名称。</p>
+            <p>在接收端的「文件互传」里打开「允许接收文件」。想改名或换图标，开启前先点本机名称。</p>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 26H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v4"/><circle cx="21" cy="21" r="5"/><path d="m25 25 4 4"/></svg>
             <h3>2. 选择文件和设备</h3>
-            <p>在另一端点「选择文件」。也可以将文件拖进电脑端，或从安卓相册分享给易连。选好后会自动查找，点对方设备名。</p>
+            <p>在另一端点「选择文件」，也可以将文件拖进电脑端，或从安卓相册分享给易连。选好后，在「附近设备」里点对方的名称。</p>
           </article>
           <article>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 7v8q0 9 12 14 12-5 12-14V7ZM10 15l4 4 8-8"/></svg>
             <h3>3. 核对后发送</h3>
-            <p>对照两端的四组收件核对码，确认一致后点「发送」。接收方核对文件清单，再点「接收」。</p>
+            <p>对照两端的四组收件核对码，全部一致再点「发送」。接收方确认来源和文件清单后，点「接收」。</p>
           </article>
         </div>
         <div class="help">
           <details>
             <summary>两端找不到对方？</summary>
-            <p>请先确认接收端已允许收件。手机发给电脑时，电脑点「显示收件码」，手机选好文件后点「扫码发送」。</p>
-            <p>电脑发给手机时，电脑选好文件后点「让手机扫码接收」，手机点「扫码收文件」。两种码都在两分钟内有效。访客网络可能禁止设备互访，请尝试换用同一个手机热点。</p>
+            <p>先确认对方已开启接收，检查两端的本地网络权限，再重新查找。仍找不到时，可以扫码。</p>
+            <p><strong>手机发文件</strong>　接收端点「显示收件码」，手机选好文件后点「扫码发送」。</p>
+            <p><strong>电脑发给手机</strong>　电脑选好文件后点「让手机扫码接收」，手机点「扫码收文件」，再回到电脑确认发送。</p>
+            <p>二维码两分钟内有效。扫码只能帮你找到设备。如果访客 Wi-Fi 或热点禁止设备互访，请换到允许互访的网络。</p>
+          </details>
+          <details>
+            <summary>以前传过文件，还要确认吗？</summary>
+            <p>要。不同设备可能同名，请对照本次的收件核对码。信任标记只用于辨认设备，每次收发仍需确认。使用摄像头或麦克风还要单独配对和授权。</p>
           </details>
           <details>
             <summary>传到一半断了怎么办？</summary>
             <p>传输时可以查看进度。如果连接中断，先核对对方已经收到的文件。重试只会重传尚未确认的文件，未传完的文件会从头发送。</p>
           </details>
           <details>
-            <summary>收到的文件在哪里？</summary>
-            <p>在安卓端的「收件箱」里可以打开文件，或点「另存为」存到其他目录。Windows 端接收时可以选择保存位置。</p>
+            <summary>文件在哪？清除记录会删文件吗？</summary>
+            <p>安卓端打开「收件箱」，点「打开」查看文件，或点「另存为」保存到手机的「下载」等文件夹。Windows 端接收时选择保存位置，完成后可点「打开所在文件夹」。</p>
+            <p>在「传输记录」里可以查看本机最近的发送和接收结果。清除记录不会删除收到的文件。</p>
           </details>
         </div>
       </div>
@@ -123,9 +133,10 @@
     </section>
     <section class="wrap progress" id="status" aria-labelledby="progress-title">
       <div>
-        <h2 id="progress-title">安装须知</h2>
+        <h2 id="progress-title">安装与升级须知</h2>
         <p>请在可信的局域网内试用，并保留原文件。遇到系统安全警告时，请勿关闭安全防护。</p>
-        <p><strong>Android 7.0 及以上（64 位）</strong>　临时签名可能变化，导致新版无法覆盖安装。卸载旧版前，请先把收到的文件备份到应用之外。如果旧版无法另存，先确认发送端还保留原件。只有一份时请勿卸载或清除数据。</p>
+        <p><strong>Android 7.0 及以上（64 位）</strong>　测试包的临时签名可能变化，导致新版无法覆盖安装。卸载易连或清除应用数据会删除收件箱里的文件。</p>
+        <p><strong>安卓升级前先备份。</strong>在旧版「收件箱」里点「另存为」，把要保留的文件逐个保存到手机的「下载」等文件夹，再用系统文件管理器确认副本能打开。如果旧版无法另存，先确认发送方还保留原件。没有其他副本时，请勿卸载或清除数据。</p>
         <p><strong>Windows x64</strong>　安装包尚未签名，系统可能提示无法验证发布者。</p>
         <p>仍在验证不同机型间的传输和预览效果。Mac 和 iPhone 暂未提供安装包。</p>
       </div>
