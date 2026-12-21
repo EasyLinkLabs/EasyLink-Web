@@ -165,3 +165,11 @@ footer { font-size: 14px; padding: 26px 0; border-top: 1px solid var(--line); co
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+.policy { max-width: 760px; line-height: 1.75; }
+.policy h1, .policy h2 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -.03em; line-height: 1.25; }
+.policy h3 { margin-top: 26px; font-size: 20px; }
+.policy p { margin: 12px 0; color: var(--muted); }
+.policy a { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
+.policy section { margin: 36px 0; padding-top: 32px; border-top: 1px solid var(--line); }
+.policy footer, .policy header { flex-wrap: wrap; gap: 12px; }

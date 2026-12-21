@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码签名政策 · Code signing policy | EasyLink</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main class="wrap policy">
+<header><a class="brand" href="./"><img src="mark.svg" alt="" width="36" height="36">EasyLink</a><a href="#english" lang="en">English ↓</a></header>
+<h1>代码签名政策</h1>
+<p>EasyLinkLabs · v0.8.1</p>
+<p><strong>Windows v0.8.1 安装包和摄像头组件尚未签名。</strong>我们正在准备申请 SignPath Foundation 免费签名服务，尚未获批。安卓 v0.8.1 起使用项目固定签名。</p>
+<h3>如何核对下载？</h3>
+<p>从<a href="./#download">官网</a>选择对应版本，按<a href="./#status">安装与升级须知</a>核对 SHA-256。摘要可检查文件是否与发布记录一致，无法证明发布者身份。文件不一致或系统阻止安装时，请停止安装并保留安全防护。</p>
+<h3>谁负责发布？</h3>
+<p>当前维护者 <a href="https://github.com/Smartuil">Smartuil</a> 负责提交代码、审查外部贡献和发布决策。计划由该维护者逐次人工批准 Windows 签名。审查涵盖源码、依赖、构建脚本和工作流。参与签名的成员须在 GitHub 和 SignPath 启用多因素认证。</p>
+<p>仅为由项目源码构建的自有程序申请签名。第三方库不使用项目证书重新签名。可选的 VB-CABLE 由原厂单独提供。</p>
+<section id="english" lang="en">
+<h2>Code signing policy</h2>
+<p>EasyLink v0.8.1 for Windows is unsigned. We are preparing an application to <a href="https://signpath.org/">SignPath Foundation</a>. We have not yet submitted the application or received approval. Android uses a separate project signing key starting with v0.8.1.</p>
+<h3>Responsibilities and planned approval process</h3>
+<p>Author, reviewer of external contributions and proposed signing approver: <a href="https://github.com/Smartuil">Smartuil</a>. Review covers source, dependencies, build scripts and CI configuration. Signing participants must use MFA on GitHub and SignPath. Each Windows signing request will require manual approval after checking the source revision, build provenance and release artifacts.</p>
+<p>Only project-owned binaries built from public source through <a href="https://github.com/EasyLinkLabs/EasyLink/actions/workflows/build.yml">GitHub Actions</a> are in scope. Third-party libraries and separately downloaded VB-CABLE are excluded from signing.</p>
+<p>If approved, we will credit the service on signed releases with the following notice: “Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>”.</p>
+<p><a href="privacy.html#english">Privacy policy</a> · <a href="https://github.com/EasyLinkLabs/EasyLink/releases">Releases and checksums</a></p>
+</section>
+<footer><a href="./#download">返回下载</a><a href="privacy.html">Privacy policy</a><a href="code-signing.html">Code signing policy</a></footer>
+</main></body></html>
