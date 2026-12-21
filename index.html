@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EasyLink 易连 · 文件互传与手机音视频预览</title>
-  <meta name="description" content="下载 EasyLink 易连测试版。在局域网内互传文件，在电脑上预览安卓手机的画面和声音。Windows 11 x64 可选试用虚拟摄像头。">
+  <meta name="description" content="下载 EasyLink 易连测试版。在局域网里互传文件，在电脑上预览安卓手机的画面和声音。Windows 11 x64 还可试用虚拟摄像头与麦克风。">
   <meta name="theme-color" content="#fafbf5">
   <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0f8425b9">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
@@ -23,9 +23,9 @@
   <main>
     <section class="hero wrap" id="download" aria-labelledby="headline">
       <div>
-        <div class="eyebrow">Android + Windows · v0.4 测试版</div>
+        <div class="eyebrow">Android + Windows · v0.5 测试版</div>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
-        <p>两端都装好易连，在局域网里互传文件，无需登录。Windows 11 还可<a href="#camera">试用安卓手机摄像头</a>。</p>
+        <p>两端都装好易连，在局域网里互传文件，无需登录。Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
         <div class="downloads">
           <a class="button android" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
             <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
@@ -122,7 +122,7 @@
       <div>
         <div class="eyebrow">音视频预览 · 试验功能</div>
         <h2 id="preview-title">在电脑上预览手机画面和声音</h2>
-        <p>安卓手机可以单独共享画面或声音，也可以同时共享。手机麦克风仅供易连内试听，会议软件暂时无法选用。</p>
+        <p>安卓手机可以单独共享画面或声音，也可以同时共享。在易连里预览或试听，无需额外安装组件。</p>
         <ol>
           <li>两端打开「音视频预览」。电脑点「允许手机配对」，安卓手机在「将手机连接到电脑」下点「查找电脑」。</li>
           <li>核对两端的配对码。手机选摄像头、麦克风或两者，再点「提交预览请求」。只用麦克风时，无需扫码或开启相机。</li>
@@ -142,6 +142,22 @@
           <summary>一个人怎么检查摄像头画面？</summary>
           <p>在 Windows 上开启虚拟摄像头后，<a href="EasyLink-Camera-Check.html" download="EasyLink-Camera-Check.html">下载离线自检页</a>。用 Edge 或 Chrome 打开下载的文件，查找并选择 EasyLink Camera，按提示开始。对着手机镜头挥手，看看接收画面是否跟着动。</p>
           <p>自检在这台电脑上完成，不用开会，也不用麦克风。网页不会上传画面。浏览器可能要求允许本机自检页使用摄像头。完成后请停止自检并关闭虚拟摄像头。</p>
+        </details>
+        <h3 id="microphone">把安卓手机当作电脑麦克风</h3>
+        <p><strong>仅限 Windows 11 x64，可选测试。</strong>需要自行安装第三方虚拟音频线 VB-CABLE。会议软件兼容性仍待验证。</p>
+        <details>
+          <summary>如何安装和使用虚拟麦克风？</summary>
+          <p><strong>首次安装</strong>　电脑端点「查看安装步骤」，到 <a href="https://vb-audio.com/Cable/">VB-Audio 官网 ↗</a> 下载 Windows 标准版 VB-CABLE。它是非开源软件，易连未捆绑，请遵守厂商许可。核对来源后，按厂商说明以管理员身份安装并重启，保留安全防护。</p>
+          <p><strong>检查设备</strong>　请将 Windows 默认输出和默认通信输出设为耳机或扬声器，不要选 CABLE Input。回到易连点「重新检测」。</p>
+          <p><strong>两端授权</strong>　手机提交预览请求前，选「麦克风」，勾选「允许用作电脑麦克风」。两端确认并开始共享后，电脑先关闭「在电脑上试听」，再点「开启虚拟麦克风」。试听和输出不能同时使用。</p>
+          <p><strong>会议设置</strong>　在会议软件里把麦克风选为 <strong>CABLE Output (VB-Audio Virtual Cable)</strong>。易连从 CABLE Input 送入声音，其他有权限的应用也可能听到。请勿让其他程序向这条音频线播放声音。</p>
+          <p><strong>暂停或关闭</strong>　手机可点「静音」或「取消静音」。电脑点「关闭虚拟麦克风」后，仍可在易连内试听。手机点「撤销麦克风授权」会停止采集声音，同时共享的摄像头可以继续使用。点「停止共享」可结束整个预览。</p>
+          <p><strong>移除驱动</strong>　卸载易连会保留 VB-CABLE。不再需要时，请关闭使用它的应用，再用厂商安装程序移除。</p>
+        </details>
+        <details>
+          <summary>一个人怎么检查麦克风声音？</summary>
+          <p>电脑开启虚拟麦克风后，<a href="EasyLink-Microphone-Check.html" download="EasyLink-Microphone-Check.html">下载离线麦克风自检页</a>。用 Edge 或 Chrome 打开下载的文件，查找并选择 CABLE Output，点「开始自检」。只需允许麦克风权限。</p>
+          <p>对着手机说话，再点「静音」，看音量条是否跟着变化。自检只在本机进行，不录音、不回放、不上传。结束后请停止自检，并在易连里关闭虚拟麦克风。</p>
         </details>
       </div>
     </section>

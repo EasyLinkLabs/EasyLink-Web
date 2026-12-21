@@ -38,6 +38,10 @@ jobs:
             https://raw.githubusercontent.com/EasyLinkLabs/EasyLink-Docs/dd790a5d68efd773917a5f82a6e89cb198f3efc1/tools/windows/camera-check.html \
             -o _site/EasyLink-Camera-Check.html
           echo 'd0d20f40f88354a37501f47221245a1c8bc6bed9cc152fc5ab32c1a3b815e43b  _site/EasyLink-Camera-Check.html' | sha256sum --check
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            https://raw.githubusercontent.com/EasyLinkLabs/EasyLink-Docs/190d96a0851503cb5080d7bac541d53183276497/tools/windows/microphone-check.html \
+            -o _site/EasyLink-Microphone-Check.html
+          echo '7ed6a7fef2cf9e19083099c286943e504f37666ceec478eedaae0be556345891  _site/EasyLink-Microphone-Check.html' | sha256sum --check
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
