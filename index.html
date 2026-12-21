@@ -23,7 +23,7 @@
   <main>
     <section class="hero wrap" id="download" aria-labelledby="headline">
       <div>
-        <div class="eyebrow">Android + Windows · v0.6 测试版</div>
+        <div class="eyebrow">Android + Windows · v0.7 测试版</div>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
         <p>两端都装好易连，在局域网里互传文件，无需登录。Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
         <div class="downloads">
@@ -81,8 +81,13 @@
             <p>二维码两分钟内有效。扫码只能帮你找到设备。如果访客 Wi-Fi 或热点禁止设备互访，请换到允许互访的网络。</p>
           </details>
           <details>
+            <summary>怎么把一整个文件夹发到手机？</summary>
+            <p>在电脑上点「添加文件夹（ZIP）」，选择文件夹，确认没有要保密的隐藏文件后再点「开始打包」。选中手机，核对后发送。接收端收到的是一个 ZIP 文件，保存后可用系统文件管理器解压。</p>
+            <p>打包需要临时空间。遇到链接、空文件夹或超过 2 万个文件和子目录时，请整理后分批发送。</p>
+          </details>
+          <details>
             <summary>以前传过文件，还要确认吗？</summary>
-            <p>要。不同设备可能同名，请对照本次的收件核对码。信任标记只用于辨认设备，每次收发仍需确认。使用摄像头或麦克风还要单独配对和授权。</p>
+            <p>要。不同设备可能同名，请对照本次的收件核对码。已信任设备优先显示，每次收发仍需确认。使用摄像头或麦克风还要单独配对和授权。</p>
           </details>
           <details>
             <summary>传到一半断了怎么办？</summary>
@@ -90,7 +95,7 @@
           </details>
           <details>
             <summary>文件在哪？清除记录会删文件吗？</summary>
-            <p>安卓端打开「收件箱」，点「打开」查看文件，或点「另存为」保存到手机的「下载」等文件夹。Windows 端接收时选择保存位置，完成后可点「打开所在文件夹」。</p>
+            <p>安卓端打开「收件箱」，点「打开」查看文件，或点「另存为」保存到手机的「下载」等文件夹。电脑端可以每次选择位置，也可以点「本次运行的默认保存位置」选好文件夹。每次收件仍需同意，退出易连后恢复每次选择。</p>
             <p>在「传输记录」里可以查看本机最近的发送和接收结果。清除记录不会删除收到的文件。</p>
           </details>
         </div>
@@ -99,12 +104,12 @@
     <section class="wrap progress" id="apple" aria-labelledby="apple-title">
       <div>
         <h2 id="apple-title">Mac 和 iOS 开发版</h2>
-        <p>v0.6.0 · 仅供开发测试。传文件需要两端都安装易连。</p>
+        <p>v0.7.0 · 仅供开发测试。传文件需要两端都安装易连。</p>
         <p id="mac-note"><strong>Mac · macOS 11 及以上</strong>　支持 Apple 芯片和 Intel。解压后可找到应用。仅有临时签名，未经苹果公证，系统可能阻止打开。请保留系统安全设置。</p>
-        <a class="button" aria-describedby="mac-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.6.0-dev.1/EasyLink-macOS.zip">下载 Mac 开发版 · ZIP ↓</a>
+        <a class="button" aria-describedby="mac-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.7.0-dev.1/EasyLink-macOS.zip">下载 Mac 开发版 · ZIP ↓</a>
         <p id="ios-note"><strong>iPhone · iOS 13 及以上</strong>　未签名，<strong>下载后无法直接安装。</strong>开发者需为主应用和分享扩展配置同一团队和共享容器并签名。<a href="https://github.com/EasyLinkLabs/EasyLink/blob/main/NATIVE.md#ios-13-及以上">查看签名步骤</a></p>
-        <a class="button" aria-describedby="ios-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.6.0-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
-        <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.6.0-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
+        <a class="button" aria-describedby="ios-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.7.0-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
+        <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.7.0-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
         <p><strong>用 iPhone 开会</strong>　符合条件的 Mac 可直接用苹果的「连续互通相机」，无需安装易连。摄像头和麦克风可以分开选，也可以同时用。</p>
         <details>
           <summary>怎么在 Mac 上选 iPhone？</summary>
@@ -145,10 +150,11 @@
         <h2 id="preview-title">在电脑上预览安卓手机的画面和声音</h2>
         <p>安卓手机可以单独共享画面或声音，也可以同时共享。在易连里预览或试听，无需额外安装组件。</p>
         <ol>
-          <li>两端打开「音视频预览」。电脑点「允许手机配对」，安卓手机在「将手机连接到电脑」下点「查找电脑」。</li>
+          <li>电脑打开「音视频预览」，点「允许手机配对」。安卓手机在首页点「手机摄像头」或「手机麦克风」，再点「查找电脑」。</li>
           <li>核对两端的配对码。手机选摄像头、麦克风或两者，再点「提交预览请求」。只用麦克风时，无需扫码或开启相机。</li>
           <li>确认号码一致后，电脑允许预览，手机点「配对码一致，开始共享」。电脑默认不外放，戴上耳机后可开启试听。</li>
         </ol>
+        <p>手机开启摄像头前可选择画质。先用 720p，画面卡顿时可重新配对选 480p，网络良好可试 1080p。虚拟摄像头最高 720p。</p>
         <p>预览时可点右上角「传文件」收发文件。手机建议提前选好文件，切到后台或退出预览会停止共享。</p>
         <h3 id="camera">把安卓手机当作电脑摄像头</h3>
         <p><strong>仅限 Windows 11 x64，可选测试。</strong>会议软件兼容性仍待验证。只传文件或在易连里预览，无需安装额外组件。</p>
