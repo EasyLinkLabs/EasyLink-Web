@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EasyLink 易连 · 文件互传与手机音视频预览</title>
-  <meta name="description" content="下载 EasyLink 易连测试版。在局域网里互传文件，在电脑上预览安卓手机的画面和声音。Windows 11 x64 还可试用虚拟摄像头与麦克风。">
+  <meta name="description" content="下载 Android 和 Windows 版易连，在局域网里传文件、预览安卓手机的画面和声音。iPhone 和 Mac 版仍在内测，另有苹果连续互通相机使用指南。">
   <meta name="theme-color" content="#fafbf5">
   <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0f8425b9">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
@@ -23,7 +23,7 @@
   <main>
     <section class="hero wrap" id="download" aria-labelledby="headline">
       <div>
-        <div class="eyebrow">Android + Windows · v0.5 测试版</div>
+        <div class="eyebrow">Android + Windows · v0.6 测试版</div>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
         <p>两端都装好易连，在局域网里互传文件，无需登录。Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
         <div class="downloads">
@@ -45,7 +45,8 @@
         </div>
         <p class="notice">
           <span id="android-note">安卓为临时签名，<strong>升级前先另存收件箱文件。</strong></span><br>
-          <span id="windows-note">Windows 安装包未签名。</span><a href="#status">安装与升级须知</a>
+          <span id="windows-note">Windows 安装包未签名。</span><a href="#status">安装与升级须知</a><br>
+          <a href="#apple">用的是 iPhone 或 Mac？</a>
         </p>
       </div>
       <img class="hero-art" src="transfer.svg" alt="一架纸飞机把山间日出的照片从手机送到电脑。" width="600" height="500">
@@ -95,6 +96,21 @@
         </div>
       </div>
     </section>
+    <section class="wrap progress" id="apple" aria-labelledby="apple-title">
+      <div>
+        <h2 id="apple-title">在 iPhone 和 Mac 上怎么用？</h2>
+        <p><strong>传文件</strong>　易连 v0.6 的 iPhone 和 Mac 开发构建仅供内测，尚未公开下载。已参加内测的用户，可以按上面的步骤与安卓手机、Windows 电脑或另一台苹果设备互传文件。</p>
+        <p><strong>用 iPhone 开会</strong>　符合条件的 Mac 可直接用苹果的「连续互通相机」，无需安装易连。摄像头和麦克风可以分开选，也可以同时用。</p>
+        <details>
+          <summary>怎么在 Mac 上选 iPhone？</summary>
+          <p>需要 iPhone XR 或更新机型、iOS 16 及以上、macOS 13 及以上。两端登录同一 Apple 账户并开启双重认证，打开 Wi-Fi 和蓝牙，停止共享热点或互联网。</p>
+          <p>将 iPhone 锁屏，固定在 Mac 旁边，后置镜头朝向自己。会议软件里选 iPhone 相机。只用声音时，在 Mac「系统设置 → 声音 → 输入」选 iPhone 麦克风即可。</p>
+          <p><a href="https://support.apple.com/zh-cn/102546">查看苹果官方兼容性说明 ↗</a></p>
+        </details>
+        <p><strong>安卓手机连 Mac</strong>　供会议软件选择的摄像头和麦克风组件仍需签名和实机验证，尚未发布。</p>
+      </div>
+      <a class="button" href="https://github.com/EasyLinkLabs/EasyLink-Docs/blob/main/apple.md">查看苹果设备指南 <span aria-hidden="true">↗</span></a>
+    </section>
     <section class="wrap preview" id="media" aria-labelledby="preview-title">
       <svg class="preview-art" viewBox="0 0 420 340" fill="none" stroke="#102f2d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="205" cy="169" r="156" fill="#dcf1de" stroke="none"/>
@@ -121,7 +137,7 @@
       </svg>
       <div>
         <div class="eyebrow">音视频预览 · 试验功能</div>
-        <h2 id="preview-title">在电脑上预览手机画面和声音</h2>
+        <h2 id="preview-title">在电脑上预览安卓手机的画面和声音</h2>
         <p>安卓手机可以单独共享画面或声音，也可以同时共享。在易连里预览或试听，无需额外安装组件。</p>
         <ol>
           <li>两端打开「音视频预览」。电脑点「允许手机配对」，安卓手机在「将手机连接到电脑」下点「查找电脑」。</li>
@@ -168,7 +184,7 @@
         <p><strong>Android 7.0 及以上（64 位）</strong>　测试包的临时签名可能变化，导致新版无法覆盖安装。卸载易连或清除应用数据会删除收件箱里的文件。</p>
         <p><strong>安卓升级前先备份。</strong>在旧版「收件箱」里点「另存为」，把要保留的文件逐个保存到手机的「下载」等文件夹，再用系统文件管理器确认副本能打开。如果旧版无法另存，先确认发送方还保留原件。没有其他副本时，请勿卸载或清除数据。</p>
         <p><strong>Windows x64</strong>　安装包尚未签名，系统可能提示无法验证发布者。</p>
-        <p>仍在验证不同机型间的传输和预览效果。Mac 和 iPhone 暂未提供安装包。</p>
+        <p>Mac 和 iPhone 版仅供内测，尚未公开发布。<a href="#apple">查看苹果设备说明</a></p>
       </div>
       <a class="button" href="#download">返回下载 <span aria-hidden="true">↑</span></a>
     </section>

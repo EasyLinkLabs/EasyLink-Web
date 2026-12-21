@@ -1,6 +1,6 @@
 # EasyLink-Web
 
-EasyLink 易连的简体中文项目介绍页。首页提供安卓和 Windows 测试版下载、文件互传和收件指引、音视频预览与 Windows 11 x64 摄像头、麦克风使用说明。
+EasyLink 易连的简体中文项目介绍页。首页提供安卓和 Windows 测试版下载、文件互传和收件指引、音视频预览与 Windows 11 x64 摄像头、麦克风使用说明。苹果设备指南位于 [#apple](https://easylinklabs.github.io/EasyLink-Web/#apple)，明确区分易连的开发构建和苹果系统的连续互通相机。
 
 部署时从固定提交下载[摄像头自检页](https://github.com/EasyLinkLabs/EasyLink-Docs/blob/dd790a5d68efd773917a5f82a6e89cb198f3efc1/tools/windows/camera-check.html)，核对 SHA-256 后以 `EasyLink-Camera-Check.html` 提供下载。该页仅在本机文件或本机回环地址启用设备查找，官网不会调用摄像头。更新时同步核对工作流的提交和摘要。本地测试下载入口时，先按工作流把该文件放到与 `index.html` 相同的目录。
 
