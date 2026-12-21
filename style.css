@@ -173,3 +173,12 @@ footer { font-size: 14px; padding: 26px 0; border-top: 1px solid var(--line); co
 .policy a { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
 .policy section { margin: 36px 0; padding-top: 32px; border-top: 1px solid var(--line); }
 .policy footer, .policy header { flex-wrap: wrap; gap: 12px; }
+
+.guides section { padding: 32px 0; border-top: 1px solid var(--line); }
+.guides p, .guides ol { max-width: 72ch; line-height: 1.7; margin: 14px 0 0; }
+.guides a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  html[lang=en] .hero h1 { font-size: min(9vw, 40px); }
+  html[lang=en] .hero-art { width: 36%; top: 20px; }
+  html[lang=en] .hero p { clear: both; }
+}

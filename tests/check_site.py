@@ -190,6 +190,14 @@ def check_browser(browser, url, site):
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
     check_links(page, "apple-v0.8.0-dev.1")
+    page.goto(url + "en.html")
+    assert page.locator("html").get_attribute("lang") == "en"
+    links = page.locator("a").evaluate_all("nodes => nodes.map(n => n.href)")
+    assert all(f"{RELEASES}/latest/download/{name}" in links for name in MAIN)
+    assert all(f"{RELEASES}/download/apple-v0.8.0-dev.1/{name}" in links for name in APPLE)
+    for width in [320, 375, 560, 768, 1024, 1440]:
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     page.close()
 
 

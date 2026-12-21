@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyLink · Share files over Wi-Fi</title>
+  <meta name="description" content="Send files directly between phones and computers. Use your Android phone as a webcam or microphone on Windows 11.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="zh-CN" href="./">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="en.html"><img src="mark.svg" width="40" height="40" alt="">EasyLink</a>
+    <nav aria-label="Main">
+      <a href="#download">Get app</a>
+      <a class="wide" href="#how">Send files</a>
+      <a class="wide" href="#media">Meetings</a>
+      <a href="./" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <a class="eyebrow" href="#download">Open source ↓</a>
+        <h1>Send files<br><em>over Wi-Fi.</em></h1>
+        <p>Move photos and documents directly between your phone and computer. Connect both to the same Wi-Fi or hotspot. No account needed.</p>
+      </div>
+      <img class="hero-art" src="transfer.svg" alt="A photo traveling from phone to computer" width="600" height="500">
+    </section>
+    <section class="wrap" id="download">
+      <div class="download-heading">
+        <h2>Get EasyLink</h2>
+        <p>Install on both devices. Android and Windows are in beta.</p>
+      </div>
+      <div class="downloads">
+        <div class="option" id="android">
+          <div class="platform">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill-rule="evenodd" d="M1 23a15 15 0 0 1 30 0ZM10 18a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Zm15 0a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z"/>
+              <path d="M10 11 6 4m16 7 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <h3>Android</h3>
+          </div>
+          <p class="system">7.0+ · 64-bit</p>
+          <p id="android-note">Back up your inbox before removing an older version.</p>
+          <a class="button" aria-label="Get Android APK" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
+            Get APK <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
+        <div class="option" id="windows">
+          <div class="platform">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/></svg>
+            <h3>Windows</h3>
+          </div>
+          <p class="system">x64 · Beta</p>
+          <p id="windows-note">Unsigned installer. Verify the checksum first.</p>
+          <a class="button" aria-label="Get Windows installer" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
+            Get EXE <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
+        <div class="option preview-option" id="mac">
+          <div class="platform">
+            <svg class="outline" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="20" rx="3"/><path d="M3 19h26M13 24l-1 4m7-4 1 4M9 28h14"/></svg>
+            <h3>Mac</h3>
+          </div>
+          <p class="system">macOS 11+</p>
+          <p id="mac-warning">Developer build. Ad hoc signed and unnotarized.</p>
+          <a class="button" aria-label="Get Mac disk image" aria-describedby="mac-warning" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.dmg">
+            Get DMG <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
+        <div class="option preview-option" id="ios">
+          <div class="platform">
+            <svg class="outline" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M14 6h4m-5 20h6"/></svg>
+            <h3>iPhone</h3>
+          </div>
+          <p class="system">iOS 13+</p>
+          <p id="ios-warning">Unsigned developer build. Requires signing to install.</p>
+          <a class="button" aria-label="Get unsigned iPhone IPA" aria-describedby="ios-warning" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-iOS-unsigned.ipa">
+            Get IPA <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="download-links">
+        <a href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/SHA256SUMS.txt">Android and Windows checksums</a>
+        <a href="#apple">Apple installation notes</a>
+        <a href="https://github.com/EasyLinkLabs/EasyLink/releases">Release history</a>
+      </div>
+    </section>
+    <div class="wrap guides">
+      <section id="how">
+        <h2>Send your first file</h2>
+        <ol>
+          <li>Open EasyLink on both devices. On the receiver, turn on <strong>Allow incoming files</strong>.</li>
+          <li>On the sender, choose <strong>Select files</strong>, pick a photo and tap the other device.</li>
+          <li>Confirm the sender and accept the photo. Find it in your inbox.</li>
+        </ol>
+        <p>Can’t find the other device? Check local network permissions, try the QR code option or switch from guest Wi-Fi to a personal hotspot.</p>
+        <p>From v0.8.3, choose English or Simplified Chinese under <strong>Device settings → Language</strong> (本机设置 → 语言). The default follows your system.</p>
+      </section>
+      <section id="media">
+        <h2>Use your phone in a meeting</h2>
+        <p>Open Preview on the computer and allow pairing. Choose the computer on Android, compare codes on both screens and allow camera or microphone sharing. Keep the phone in the foreground.</p>
+        <p>For meetings on Windows 11 x64, install the components you need under <strong>Preview → Meeting devices</strong> before pairing. Then enable the virtual device in EasyLink.</p>
+        <p><strong>Camera</strong> — Select EasyLink Camera in the meeting app. Stop sharing on the phone when finished.</p>
+        <p><strong>Microphone</strong> — Install standard <a href="https://vb-audio.com/Cable/">VB-CABLE</a> separately and restart Windows. Keep your speakers or headphones as the default playback device. Turn off monitoring and select CABLE Output as the meeting microphone. VB-CABLE is third-party proprietary software.</p>
+      </section>
+      <section id="apple">
+        <h2>Apple developer builds</h2>
+        <p>These v0.8.0 previews predate the English interface. macOS may block the app. The iPhone IPA must be signed with a developer provisioning profile before installation.</p>
+        <div class="download-links">
+          <a href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.zip">Mac ZIP</a>
+          <a href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">Apple checksums</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="privacy.html#english">Privacy</a>
+    <a href="code-signing.html#english">Code signing</a>
+    <a href="https://github.com/EasyLinkLabs/EasyLink">GitHub ↗</a>
+  </footer>
+</body>
+</html>
