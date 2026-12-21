@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EasyLink 易连 · 文件互传与手机音视频预览</title>
-  <meta name="description" content="下载 Android 和 Windows 版易连，在局域网里传文件、预览安卓手机的画面和声音。iPhone 和 Mac 版仍在内测，另有苹果连续互通相机使用指南。">
+  <meta name="description" content="下载 Android 和 Windows 版易连，在局域网里传文件、预览安卓手机的画面和声音。另提供 iPhone 和 Mac 开发版下载，另有苹果连续互通相机使用指南。">
   <meta name="theme-color" content="#fafbf5">
   <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0f8425b9">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
@@ -46,7 +46,7 @@
         <p class="notice">
           <span id="android-note">安卓为临时签名，<strong>升级前先另存收件箱文件。</strong></span><br>
           <span id="windows-note">Windows 安装包未签名。</span><a href="#status">安装与升级须知</a><br>
-          <a href="#apple">用的是 iPhone 或 Mac？</a>
+          <a href="#apple">下载 Mac 和 iOS 开发版 ↓</a>
         </p>
       </div>
       <img class="hero-art" src="transfer.svg" alt="一架纸飞机把山间日出的照片从手机送到电脑。" width="600" height="500">
@@ -98,8 +98,13 @@
     </section>
     <section class="wrap progress" id="apple" aria-labelledby="apple-title">
       <div>
-        <h2 id="apple-title">在 iPhone 和 Mac 上怎么用？</h2>
-        <p><strong>传文件</strong>　易连 v0.6 的 iPhone 和 Mac 开发构建仅供内测，尚未公开下载。已参加内测的用户，可以按上面的步骤与安卓手机、Windows 电脑或另一台苹果设备互传文件。</p>
+        <h2 id="apple-title">Mac 和 iOS 开发版</h2>
+        <p>v0.6.0 · 仅供开发测试。传文件需要两端都安装易连。</p>
+        <p id="mac-note"><strong>Mac · macOS 11 及以上</strong>　支持 Apple 芯片和 Intel。解压后可找到应用。仅有临时签名，未经苹果公证，系统可能阻止打开。请保留系统安全设置。</p>
+        <a class="button" aria-describedby="mac-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.6.0-dev.1/EasyLink-macOS.zip">下载 Mac 开发版 · ZIP ↓</a>
+        <p id="ios-note"><strong>iPhone · iOS 13 及以上</strong>　未签名，<strong>下载后无法直接安装。</strong>开发者需为主应用和分享扩展配置同一团队和共享容器并签名。<a href="https://github.com/EasyLinkLabs/EasyLink/blob/main/NATIVE.md#ios-13-及以上">查看签名步骤</a></p>
+        <a class="button" aria-describedby="ios-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.6.0-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
+        <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.6.0-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
         <p><strong>用 iPhone 开会</strong>　符合条件的 Mac 可直接用苹果的「连续互通相机」，无需安装易连。摄像头和麦克风可以分开选，也可以同时用。</p>
         <details>
           <summary>怎么在 Mac 上选 iPhone？</summary>
@@ -184,7 +189,7 @@
         <p><strong>Android 7.0 及以上（64 位）</strong>　测试包的临时签名可能变化，导致新版无法覆盖安装。卸载易连或清除应用数据会删除收件箱里的文件。</p>
         <p><strong>安卓升级前先备份。</strong>在旧版「收件箱」里点「另存为」，把要保留的文件逐个保存到手机的「下载」等文件夹，再用系统文件管理器确认副本能打开。如果旧版无法另存，先确认发送方还保留原件。没有其他副本时，请勿卸载或清除数据。</p>
         <p><strong>Windows x64</strong>　安装包尚未签名，系统可能提示无法验证发布者。</p>
-        <p>Mac 和 iPhone 版仅供内测，尚未公开发布。<a href="#apple">查看苹果设备说明</a></p>
+        <p>Mac 和 iPhone 仅提供开发测试包。<a href="#apple">查看苹果设备说明</a></p>
       </div>
       <a class="button" href="#download">返回下载 <span aria-hidden="true">↑</span></a>
     </section>

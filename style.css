@@ -112,3 +112,5 @@ footer { font-size: 14px; padding: 26px 0; border-top: 1px solid var(--line); co
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+#apple .button[aria-describedby] { margin: 16px 0 24px; font-size: 16px; }

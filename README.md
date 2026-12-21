@@ -21,3 +21,5 @@ inkscape mark.svg -w 180 -b '#086557' -y 1 --export-png-color-mode=RGB_8 -o appl
 ## GitHub Pages
 
 [官网](https://easylinklabs.github.io/EasyLink-Web/) 使用 [Pages 工作流](https://github.com/EasyLinkLabs/EasyLink-Web/actions/workflows/pages.yml) 部署。在 main 更新首页、样式、SVG 或主屏幕图标会自动发布，也可以在 Actions 手动运行。新增资源时请同步更新工作流的发布文件清单与触发路径。站内资源保持相对路径，以兼容项目子目录。
+
+苹果开发包使用独立的预发布标签，避免改变安卓与 Windows 的 latest 下载。发布时在对应 Apple build checks 的成功提交上创建空的预发布草稿，标签格式为 `apple-v0.6.0-dev.1`。在主仓库运行 [Publish Apple developer preview](https://github.com/EasyLinkLabs/EasyLink/actions/workflows/apple-preview.yml)，输入构建运行 ID 和草稿标签。通过后再同步更新官网两条直链和校验清单。Mac 仅临时签名，iOS IPA 需要开发者签名。
