@@ -115,6 +115,12 @@
       byId('main-sums').textContent = '安卓和 Windows 校验清单 ↓';
       byId('main-label').textContent = '安卓与 Windows';
     } else if (preview) {
+      byId("windows-release").hidden = false;
+      byId("windows-sums").hidden = false;
+      byId("main-sums").textContent = "安卓校验清单 ↓";
+      byId("main-label").textContent = "安卓";
+      document.querySelector("#windows .button").href = preview.prefix + windowsFiles[0];
+      document.querySelectorAll("[data-windows-version]").forEach(el => el.textContent = preview.label);
       if (preview.note) byId('windows-note-release').textContent = preview.note;
       byId('windows-link').textContent = preview.date.slice(0, 10) + ' · Windows 预览版说明 ↗';
     }

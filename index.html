@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="style.css">
-  <script defer src="downloads.js?v=0.8.1"></script>
+  <script defer src="downloads.js?v=0.8.3"></script>
 </head>
 <body>
   <header class="wrap">
@@ -28,7 +28,7 @@
   <main>
     <section class="hero wrap" aria-labelledby="headline">
       <div>
-        <a class="eyebrow" href="#releases">安卓 <span data-version>v0.8.0</span> · Windows <span data-windows-version>v0.8.1 预览</span> <span aria-hidden="true">↓</span></a>
+        <a class="eyebrow" href="#releases">安卓 <span data-version>v0.8.3</span> · Windows <span data-windows-version>v0.8.3</span> <span aria-hidden="true">↓</span></a>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>传文件。</h1>
         <p>两边装好易连，连同一个 Wi-Fi 或热点就能互传，无需登录。<br class="wide">Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
       </div>
@@ -49,7 +49,7 @@
             <h3>Android</h3>
           </div>
           <p class="system">安卓 7.0+ · 64 位</p>
-          <p id="android-note"><span id="android-warning">v0.7 无法直接升级。</span><br>先<strong>备份收件箱</strong>。</p>
+          <p id="android-note"><span id="android-warning">旧版签名可能不同。</span><br>先<strong>备份收件箱</strong>。</p>
           <a class="button" aria-label="下载 Android 测试版 APK" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
             下载 APK <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
@@ -59,9 +59,9 @@
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/></svg>
             <h3>Windows</h3>
           </div>
-          <p class="system">x64 · <span data-windows-version>v0.8.1 预览</span></p>
+          <p class="system">x64 · <span data-windows-version>v0.8.3</span></p>
           <p id="windows-note">安装包未签名。<br>请保留系统安全设置。</p>
-          <a class="button" aria-label="下载 Windows 测试版 EXE" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/windows-v0.8.1-preview.1/EasyLink-Setup-x64.exe">
+          <a class="button" aria-label="下载 Windows 测试版 EXE" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
             下载 EXE <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
         </div>
@@ -72,7 +72,7 @@
           </div>
           <p class="system">macOS 11 及以上</p>
           <p id="mac-warning">开发版仅临时签名。<br>未公证，可能被拦截。</p>
-          <a class="button" aria-label="下载 Mac 开发版 DMG" aria-describedby="mac-warning" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.dmg">
+          <a class="button" aria-label="下载 Mac 开发版 DMG" aria-describedby="mac-warning" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/EasyLink-macOS.dmg">
             下载 DMG <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
         </div>
@@ -83,7 +83,7 @@
           </div>
           <p class="system">iOS 13 及以上</p>
           <p id="ios-warning">仅供开发者，未签名。<br><strong>无法直接安装。</strong></p>
-          <a class="button" aria-label="下载 iOS 开发版未签名 IPA" aria-describedby="ios-warning" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-iOS-unsigned.ipa">
+          <a class="button" aria-label="下载 iOS 开发版未签名 IPA" aria-describedby="ios-warning" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/EasyLink-iOS-unsigned.ipa">
             下载 IPA <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
         </div>
@@ -133,7 +133,7 @@
           <summary>如何检查安装包是否完整？</summary>
           <p>从本页下载对应系统的校验清单。Windows 可在安装包所在目录打开 PowerShell，运行 <code>Get-FileHash .\EasyLink-Setup-x64.exe</code>。Mac 可在「终端」里输入 <code>shasum -a 256</code> 和一个空格，拖入安装包，再按回车。</p>
           <p>将结果与清单里同名文件的 SHA-256 逐位对照，忽略字母大小写。不一致请勿安装。校验值能帮助检查文件是否完整，不能代替系统的签名验证。</p>
-          <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/SHA256SUMS.txt" id="main-sums">安卓校验清单 ↓</a>　<a id="windows-sums" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/windows-v0.8.1-preview.1/SHA256SUMS.txt">Windows 校验清单 ↓</a>　<a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">苹果开发包校验清单 ↓</a></p>
+          <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/SHA256SUMS.txt" id="main-sums">安卓和 Windows 校验清单 ↓</a>　<a id="windows-sums" hidden href="https://github.com/EasyLinkLabs/EasyLink/releases/download/windows-v0.8.1-preview.1/SHA256SUMS.txt">Windows 校验清单 ↓</a>　<a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/SHA256SUMS.txt">苹果开发包校验清单 ↓</a></p>
         </details>
         <details>
           <summary>官网如何推荐安装包？</summary>
@@ -200,16 +200,16 @@
     <section class="wrap progress" id="apple" aria-labelledby="apple-title">
       <div>
         <h2 id="apple-title">Mac 和 iOS 开发版</h2>
-        <p><span data-apple-version>v0.8.0 开发版 1</span> · 仅供开发测试。传文件需要两端都安装易连。</p>
+        <p><span data-apple-version>v0.8.3 开发版 1</span> · 仅供开发测试。传文件需要两端都安装易连。</p>
         <p id="mac-note"><strong>Mac · macOS 11 及以上</strong>　支持 Apple 芯片和 Intel。应用只有临时签名，未经苹果公证，系统可能阻止打开。若被拦截，请保留安全设置，等待签名版。</p>
         <p>打开 DMG，把易连拖入「应用程序」。也可下载 ZIP，解压后将应用移到「应用程序」。首次使用时，允许易连访问本地网络。</p>
         <div class="apple-actions">
-          <a class="button" aria-describedby="mac-note" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.dmg">下载 Mac 开发版 · DMG ↓</a>
-          <a data-apple-file="EasyLink-macOS.zip" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.zip">备用下载 · ZIP ↓</a>
+          <a class="button" aria-describedby="mac-note" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/EasyLink-macOS.dmg">下载 Mac 开发版 · DMG ↓</a>
+          <a data-apple-file="EasyLink-macOS.zip" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/EasyLink-macOS.zip">备用下载 · ZIP ↓</a>
         </div>
         <p id="ios-note"><strong>iPhone · iOS 13 及以上</strong>　未签名，<strong>下载后无法直接安装。</strong>开发者需为主应用和分享扩展配置同一团队和共享容器并签名。<a href="https://github.com/EasyLinkLabs/EasyLink/blob/main/NATIVE.md#ios-13-及以上">查看签名步骤</a></p>
-        <a class="button" aria-describedby="ios-note" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
-        <p><a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
+        <a class="button" aria-describedby="ios-note" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
+        <p><a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.3-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
         <p><strong>用 iPhone 开会</strong>　符合条件的 Mac 可直接用苹果的「连续互通相机」，无需安装易连。摄像头和麦克风可以分开选，也可以同时用。</p>
         <details>
           <summary>怎么在 Mac 上选 iPhone？</summary>
@@ -299,18 +299,18 @@
         <p><a href="#download" class="button">返回下载 ↑</a></p>
       </div>
       <div>
-        <div id="windows-release">
+        <div id="windows-release" hidden>
           <h3>Windows · v0.8.1 预览版 1</h3>
           <p id="windows-note-release">新增会议设备设置入口，可检测并按需安装虚拟摄像头或麦克风。使用前仍需手机单独授权。</p>
           <p><a id="windows-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/windows-v0.8.1-preview.1">查看 Windows 预览版说明 ↗</a></p>
         </div>
-        <h3><span id="main-label">安卓</span> · <span data-version>v0.8.0</span></h3>
-        <p id="release-note">新增新手指南与自检，完善安装、升级和卸载提示。官网可按设备推荐安装包。</p>
+        <h3><span id="main-label">安卓与 Windows</span> · <span data-version>v0.8.3</span></h3>
+        <p id="release-note">新增英文界面。可在「本机设置 → 语言」切换简体中文、English 或跟随系统。</p>
         <p><a id="release-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest">查看公开发布说明 ↗</a></p>
-        <h3>苹果设备 · <span data-apple-version>v0.8.0 开发版 1</span></h3>
+        <h3>苹果设备 · <span data-apple-version>v0.8.3 开发版 1</span></h3>
         <p id="apple-release-note" hidden></p>
         <p>Mac 提供 DMG 和 ZIP，均为临时签名，未经公证。iPhone 仅提供开发者自行签名的 IPA。</p>
-        <p><a id="apple-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/apple-v0.8.0-dev.1">查看苹果开发版说明 ↗</a></p>
+        <p><a id="apple-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/apple-v0.8.3-dev.1">查看苹果开发版说明 ↗</a></p>
         <details class="history">
           <summary>历史版本与更新说明</summary>
           <p>建议使用上方的最新版本。安装旧版前，请备份收件箱文件。</p>

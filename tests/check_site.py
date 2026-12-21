@@ -54,9 +54,9 @@ def check_links(page, apple_tag, paired=False):
     for name in (MAIN if paired else [MAIN[0], MAIN[2]]):
         assert page.locator(f'a[href="{RELEASES}/latest/download/{name}"]').count() == 1
     assert page.locator("#windows-release").is_visible() != paired
-    assert (page.locator("#windows-sums").count() == 0) == paired
+    assert (page.locator("#windows-sums:not([hidden])").count() == 0) == paired
     assert ("Windows" in page.locator("#main-sums").text_content()) == paired
-    assert ("v0.7" in page.locator("#android-warning").text_content()) != paired
+    assert "签名" in page.locator("#android-warning").text_content()
     if not paired:
         for name in MAIN[1:]:
             assert page.locator(f'a[href="{RELEASES}/download/{WIN_TAG}/{name}"]').count() == 1
@@ -122,7 +122,7 @@ def check_browser(browser, url, site):
     responses[API + "/latest"] = release("v0.10.0", "v0.10.0", 25, 29)
     page.goto(url + "?newer")
     page.wait_for_function("document.querySelector('[data-version]').textContent==='v0.10.0'")
-    check_links(page, "apple-v0.8.0-dev.1", paired=True)
+    check_links(page, "apple-v0.8.3-dev.1", paired=True)
     assert page.locator("#windows .system").text_content() == "x64 · v0.10.0"
 
     # The site-approved preview overrides the older pair only on Windows.
@@ -164,8 +164,8 @@ def check_browser(browser, url, site):
     responses[API + "/latest"] = dict(current, name="EasyLink v0.8.2 测试版 · build-17")
     page.goto(url + "?invalid")
     page.wait_for_function("document.querySelector('#release-status').textContent.includes('未能同步')")
-    assert page.locator("[data-version]").first.inner_text() == "v0.8.0"
-    check_links(page, "apple-v0.8.0-dev.1")
+    assert page.locator("[data-version]").first.inner_text() == "v0.8.3"
+    check_links(page, "apple-v0.8.3-dev.1", paired=True)
     assert "更新摘要" not in page.locator("#windows-note-release").text_content()
     assert "v0.8.1 预览版 1" in page.locator("#windows-release").text_content()
 
@@ -183,18 +183,18 @@ def check_browser(browser, url, site):
         page.wait_for_function("document.querySelector('#release-status').textContent.includes('未能同步')")
         ids = page.locator(".option.current").evaluate_all("items=>items.map(item=>item.id)")
         assert ids == ([expected] if expected else []), ua
-        check_links(page, "apple-v0.8.0-dev.1")
+        check_links(page, "apple-v0.8.3-dev.1", paired=True)
     assert not errors and not external, (errors, external)
     context.close()
 
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
-    check_links(page, "apple-v0.8.0-dev.1")
+    check_links(page, "apple-v0.8.3-dev.1", paired=True)
     page.goto(url + "en.html")
     assert page.locator("html").get_attribute("lang") == "en"
     links = page.locator("a").evaluate_all("nodes => nodes.map(n => n.href)")
     assert all(f"{RELEASES}/latest/download/{name}" in links for name in MAIN)
-    assert all(f"{RELEASES}/download/apple-v0.8.0-dev.1/{name}" in links for name in APPLE)
+    assert all(f"{RELEASES}/download/apple-v0.8.3-dev.1/{name}" in links for name in APPLE)
     for width in [320, 375, 560, 768, 1024, 1440]:
         page.set_viewport_size({"width": width, "height": 820})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
