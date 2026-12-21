@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EasyLink 易连 · 文件互传与手机音视频预览</title>
-  <meta name="description" content="下载 EasyLink 易连测试版。在局域网内互传文件，在 Windows 电脑上预览安卓手机的画面和声音。">
+  <meta name="description" content="下载 EasyLink 易连测试版。在局域网内互传文件，在电脑上预览安卓手机的画面和声音。Windows 11 x64 可选试用虚拟摄像头。">
   <meta name="theme-color" content="#fafbf5">
   <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0f8425b9">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
@@ -23,9 +23,9 @@
   <main>
     <section class="hero wrap" id="download" aria-labelledby="headline">
       <div>
-        <div class="eyebrow">Android + Windows · 测试版</div>
+        <div class="eyebrow">Android + Windows · v0.4 测试版</div>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
-        <p>两端都装好易连，无需登录。在同一局域网里互传文件，还能在电脑上预览手机的画面和声音。</p>
+        <p>两端都装好易连，在局域网里互传文件，无需登录。Windows 11 还可<a href="#camera">试用安卓手机摄像头</a>。</p>
         <div class="downloads">
           <a class="button android" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
             <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
@@ -122,13 +122,27 @@
       <div>
         <div class="eyebrow">音视频预览 · 试验功能</div>
         <h2 id="preview-title">在电脑上预览手机画面和声音</h2>
-        <p>目前仅支持在易连内预览，会议软件还不能直接使用手机摄像头和麦克风。</p>
+        <p>安卓手机可以单独共享画面或声音，也可以同时共享。手机麦克风仅供易连内试听，会议软件暂时无法选用。</p>
         <ol>
-          <li>两端打开「音视频预览」。电脑点「允许手机配对」，安卓手机点「查找电脑」。</li>
+          <li>两端打开「音视频预览」。电脑点「允许手机配对」，安卓手机在「将手机连接到电脑」下点「查找电脑」。</li>
           <li>核对两端的配对码。手机选摄像头、麦克风或两者，再点「提交预览请求」。只用麦克风时，无需扫码或开启相机。</li>
           <li>确认号码一致后，电脑允许预览，手机点「配对码一致，开始共享」。电脑默认不外放，戴上耳机后可开启试听。</li>
         </ol>
         <p>预览时可点右上角「传文件」收发文件。手机建议提前选好文件，切到后台或退出预览会停止共享。</p>
+        <h3 id="camera">把安卓手机当作电脑摄像头</h3>
+        <p><strong>仅限 Windows 11 x64，可选测试。</strong>会议软件兼容性仍待验证。只传文件或在易连里预览，无需安装额外组件。</p>
+        <details>
+          <summary>如何开启和关闭虚拟摄像头？</summary>
+          <p><strong>首次安装</strong>　电脑端打开「音视频预览」，点「安装虚拟摄像头」。Windows 会请求管理员权限。测试组件尚未签名，请核对来源，勿关闭安全防护。</p>
+          <p><strong>手机授权</strong>　提交预览请求前，选中「摄像头」并勾选「允许用作电脑摄像头」。授权仅限本次连接。</p>
+          <p><strong>电脑开启</strong>　两端确认并开始预览后，电脑点「开启虚拟摄像头」，再到会议软件里选择 EasyLink Camera。其他有摄像头权限的应用也可能看到画面。</p>
+          <p><strong>停止输出</strong>　电脑点「关闭虚拟摄像头」，或手机点「撤销摄像头授权」，即可停止向其他应用发送画面。手机点「停止共享」可结束整个预览。退出预览后，可在电脑端点「卸载组件」。</p>
+        </details>
+        <details>
+          <summary>一个人怎么检查摄像头画面？</summary>
+          <p>在 Windows 上开启虚拟摄像头后，<a href="EasyLink-Camera-Check.html" download="EasyLink-Camera-Check.html">下载离线自检页</a>。用 Edge 或 Chrome 打开下载的文件，查找并选择 EasyLink Camera，按提示开始。对着手机镜头挥手，看看接收画面是否跟着动。</p>
+          <p>自检在这台电脑上完成，不用开会，也不用麦克风。网页不会上传画面。浏览器可能要求允许本机自检页使用摄像头。完成后请停止自检并关闭虚拟摄像头。</p>
+        </details>
       </div>
     </section>
     <section class="wrap progress" id="status" aria-labelledby="progress-title">
