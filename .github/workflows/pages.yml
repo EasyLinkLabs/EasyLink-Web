@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'style.css'
+      - 'downloads.js'
       - '*.svg'
       - 'apple-touch-icon.png'
       - '.github/workflows/pages.yml'
@@ -33,7 +34,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir _site
-          cp index.html style.css mark.svg transfer.svg apple-touch-icon.png _site/
+          cp index.html style.css downloads.js mark.svg transfer.svg apple-touch-icon.png _site/
           curl --fail --silent --show-error --retry 3 --max-time 30 \
             https://raw.githubusercontent.com/EasyLinkLabs/EasyLink-Docs/dd790a5d68efd773917a5f82a6e89cb198f3efc1/tools/windows/camera-check.html \
             -o _site/EasyLink-Camera-Check.html

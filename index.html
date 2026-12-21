@@ -3,53 +3,145 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EasyLink 易连 · 文件互传与手机音视频预览</title>
-  <meta name="description" content="下载 Android 和 Windows 版易连，在局域网里传文件、预览安卓手机的画面和声音。另提供 iPhone 和 Mac 开发版下载，另有苹果连续互通相机使用指南。">
+  <title>EasyLink 易连 · 手机和电脑轻松传文件</title>
+  <meta name="description" content="直接下载 Android 和 Windows 测试版，按步骤在局域网互传文件、预览安卓手机的画面和声音。另有 Mac 和 iPhone 开发测试包与安装说明。">
   <meta name="theme-color" content="#fafbf5">
   <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0f8425b9">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
+  <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="style.css">
+  <script defer src="downloads.js"></script>
 </head>
 <body>
   <header class="wrap">
     <a class="brand" href="./" aria-label="EasyLink 易连首页"><img src="mark.svg?v=0f8425b9" width="40" height="40" alt="">EasyLink<span>易连</span></a>
     <nav aria-label="主导航">
+      <a class="wide" href="#download">下载</a>
+      <a href="#status">安装指南</a>
       <a href="#how">传文件</a>
       <a href="#media">音视频</a>
-      <a href="#status">安装须知</a>
+      <a class="wide" href="#releases">版本记录</a>
       <a class="wide repo" href="https://github.com/EasyLinkLabs/EasyLink">项目源码 <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main>
-    <section class="hero wrap" id="download" aria-labelledby="headline">
+    <section class="hero wrap" aria-labelledby="headline">
       <div>
-        <div class="eyebrow">Android + Windows · v0.7 测试版</div>
-        <h1 id="headline">手机和电脑，<br><em>轻松</em>连在一起。</h1>
-        <p>两端都装好易连，在局域网里互传文件，无需登录。Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
-        <div class="downloads">
-          <a class="button android" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
-            <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
+        <a class="eyebrow" href="#releases">安卓与 Windows · <span data-version>v0.8.0</span> 测试版 <span aria-hidden="true">↓</span></a>
+        <h1 id="headline">手机和电脑，<br><em>轻松</em>传文件。</h1>
+        <p>两边装好易连，连同一个 Wi-Fi 或热点就能互传，无需登录。<br class="wide">Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
+      </div>
+      <img class="hero-art" src="transfer.svg" alt="一架纸飞机把山间日出的照片从手机送到电脑。" width="600" height="500">
+    </section>
+    <section class="wrap" id="download" aria-labelledby="download-title">
+      <div class="download-heading">
+        <h2 id="download-title">选择设备下载</h2>
+        <p id="device-hint">请在两台设备上分别选择对应版本。</p>
+      </div>
+      <div class="downloads">
+        <div class="option" id="android">
+          <div class="platform">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
               <path fill-rule="evenodd" d="M1 23a15 15 0 0 1 30 0ZM10 18a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Zm15 0a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z"/>
               <path d="M10 11 6 4m16 7 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-            <span>Android <small>下载 APK</small></span>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-          </a>
-          <a class="button windows" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
-            <svg class="platform" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/>
-            </svg>
-            <span>Windows <small>下载 EXE</small></span>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            <h3>Android</h3>
+          </div>
+          <p class="system">安卓 7.0+ · 64 位</p>
+          <p id="android-note">v0.7 无法直接升级。<br>先<strong>备份收件箱</strong>。</p>
+          <a class="button" aria-label="下载 Android 测试版 APK" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
+            下载 APK <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
         </div>
-        <p class="notice">
-          <span id="android-note">安卓为临时签名，<strong>升级前先另存收件箱文件。</strong></span><br>
-          <span id="windows-note">Windows 安装包未签名。</span><a href="#status">安装与升级须知</a><br>
-          <a href="#apple">下载 Mac 和 iOS 开发版 ↓</a>
-        </p>
+        <div class="option" id="windows">
+          <div class="platform">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/></svg>
+            <h3>Windows</h3>
+          </div>
+          <p class="system">仅限 x64 电脑</p>
+          <p id="windows-note">安装包未签名。<br>请保留系统安全设置。</p>
+          <a class="button" aria-label="下载 Windows 测试版 EXE" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
+            下载 EXE <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
+        <div class="option preview-option" id="mac">
+          <div class="platform">
+            <svg class="outline" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="20" rx="3"/><path d="M3 19h26M13 24l-1 4m7-4 1 4M9 28h14"/></svg>
+            <h3>Mac</h3>
+          </div>
+          <p class="system">macOS 11 及以上</p>
+          <p id="mac-warning">开发版仅临时签名。<br>未公证，可能被拦截。</p>
+          <a class="button" aria-label="下载 Mac 开发版 DMG" aria-describedby="mac-warning" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.dmg">
+            下载 DMG <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
+        <div class="option preview-option" id="ios">
+          <div class="platform">
+            <svg class="outline" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M14 6h4m-5 20h6"/></svg>
+            <h3>iPhone</h3>
+          </div>
+          <p class="system">iOS 13 及以上</p>
+          <p id="ios-warning">仅供开发者，未签名。<br><strong>无法直接安装。</strong></p>
+          <a class="button" aria-label="下载 iOS 开发版未签名 IPA" aria-describedby="ios-warning" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-iOS-unsigned.ipa">
+            下载 IPA <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </div>
       </div>
-      <img class="hero-art" src="transfer.svg" alt="一架纸飞机把山间日出的照片从手机送到电脑。" width="600" height="500">
+      <div class="download-links">
+        <a href="#status">安装与升级须知 ↓</a>
+        <a href="#apple">苹果设备说明与 Mac ZIP ↓</a>
+        <a href="#releases">更新说明与历史版本 ↓</a>
+      </div>
+    </section>
+    <section class="wrap guide" id="status" aria-labelledby="progress-title">
+      <div>
+        <h2 id="progress-title">安装与升级须知</h2>
+        <p>第一次打开易连，在「文件互传」顶部点「新手指南与自检」。以后点本机名称，进入「本机设置」也能找到它。</p>
+        <p>只传文件无需音视频组件。请使用可信的局域网，并保留原文件。</p>
+      </div>
+      <div>
+        <details id="install-android">
+          <summary>安卓手机怎么安装和升级？</summary>
+          <p>先确认手机使用 Android 7.0 或更高版本，支持 ARM64 或 x86_64。下载 APK，打开手机的「下载」文件夹，点安装包，核对来源并按系统提示操作。若系统阻止安装，请保留安全防护。</p>
+          <p><strong>升级前先备份。</strong>在旧版「收件箱」里点「另存为」，把文件保存到手机的「下载」等文件夹，再用系统文件管理器确认副本能打开。若旧版无法另存，先确认发送方还保留原件。</p>
+          <p><strong>官网 v0.7.0 与 v0.8.0 的临时签名不同，不能直接覆盖安装。</strong>卸载易连或清除应用数据会删除收件箱文件。没有其他副本时，请勿卸载或清除数据。确认备份都能打开后，如需换版，可以先卸载旧版再安装新版。</p>
+        </details>
+        <details id="install-windows">
+          <summary>Windows 电脑怎么安装和升级？</summary>
+          <p>在「设置 → 系统 → 系统信息」查看系统类型，确认使用 x64 处理器。下载 EXE 前核对来源。安装包尚未签名，若系统阻止安装，请勿关闭安全防护。</p>
+          <p>先结束传输，退出旧版易连。打开安装程序，核对版本，按提示为当前用户安装或升级。只在可信的专用网络中允许易连通信。安装包不会自动安装摄像头或麦克风组件。</p>
+        </details>
+        <details id="install-apple">
+          <summary>Mac 和 iPhone 能直接安装吗？</summary>
+          <p>目前仅提供开发测试包。Mac 版只有临时签名，未经苹果公证，系统可能阻止打开。iPhone 版需要开发者自行签名，下载后无法直接安装。<a href="#apple">查看苹果设备说明</a></p>
+        </details>
+        <details>
+          <summary>要允许哪些权限？</summary>
+          <p>先在「新手指南与自检」点「重新检查网络」。手机可点「打开应用设置」，检查易连能否使用 Wi-Fi 或本地网络。Windows 防火墙请保持开启，只在可信的专用网络允许易连通信。Mac 在「系统设置 → 隐私与安全性」中检查本地网络权限。</p>
+          <p>只传文件通常不用相机或麦克风。扫码和共享画面需要相机权限，共享声音才需要麦克风权限。</p>
+        </details>
+        <details>
+          <summary>如何检查有没有新版本？</summary>
+          <p>从 v0.8 起，点本机名称，打开「本机设置 → 版本与更新」。点「检查更新」会连接 GitHub。发现新版本后，可查看说明或点「跳过此版本」。默认不会在启动时检查，需要时可开启「启动时检查更新」。易连不会自动安装。</p>
+          <p>安卓点「下载并核验」会核对文件和本机签名。若提示签名不同，不能直接覆盖安装，请先另存收件箱文件。Windows 未签名测试版和苹果开发版请回到本页手动下载，保留系统安全设置。</p>
+        </details>
+        <details>
+          <summary>如何检查安装包是否完整？</summary>
+          <p>从本页下载对应系统的校验清单。Windows 可在安装包所在目录打开 PowerShell，运行 <code>Get-FileHash .\EasyLink-Setup-x64.exe</code>。Mac 可在「终端」里输入 <code>shasum -a 256</code> 和一个空格，拖入安装包，再按回车。</p>
+          <p>将结果与清单里同名文件的 SHA-256 逐位对照，忽略字母大小写。不一致请勿安装。校验值能帮助检查文件是否完整，不能代替系统的签名验证。</p>
+          <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/SHA256SUMS.txt">安卓和 Windows 校验清单 ↓</a>　<a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">苹果开发包校验清单 ↓</a></p>
+        </details>
+        <details>
+          <summary>官网如何推荐安装包？</summary>
+          <p>浏览器在本机判断系统类型。官网会向 GitHub 查询公开版本信息，请求中不附加识别结果。推荐仅供参考，请核对系统版本和处理器，也可手动选择其他设备。只有点下载按钮才会获取安装包。</p>
+        </details>
+        <details>
+          <summary>不想用了，怎么卸载？</summary>
+          <p>先结束共享和传输，把重要文件另存到易连以外的文件夹，确认能打开。安卓手机在系统「设置 → 应用」中找到易连，点「卸载」。</p>
+          <p>Windows 在「设置 → 应用」中卸载 EasyLink。主程序卸载后，EasyLink Camera 和 VB-CABLE 会保留。如需移除，在应用列表里单独卸载 EasyLink Camera，再按厂商说明移除 VB-CABLE。</p>
+          <p>Mac 退出易连，把「应用程序」中的易连移到废纸篓。iPhone 长按图标，选择「移除 App」和「删除 App」。</p>
+        </details>
+      </div>
     </section>
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
@@ -104,12 +196,16 @@
     <section class="wrap progress" id="apple" aria-labelledby="apple-title">
       <div>
         <h2 id="apple-title">Mac 和 iOS 开发版</h2>
-        <p>v0.7.0 · 仅供开发测试。传文件需要两端都安装易连。</p>
-        <p id="mac-note"><strong>Mac · macOS 11 及以上</strong>　支持 Apple 芯片和 Intel。解压后可找到应用。仅有临时签名，未经苹果公证，系统可能阻止打开。请保留系统安全设置。</p>
-        <a class="button" aria-describedby="mac-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.7.0-dev.1/EasyLink-macOS.zip">下载 Mac 开发版 · ZIP ↓</a>
+        <p><span data-apple-version>v0.8.0 开发版 1</span> · 仅供开发测试。传文件需要两端都安装易连。</p>
+        <p id="mac-note"><strong>Mac · macOS 11 及以上</strong>　支持 Apple 芯片和 Intel。应用只有临时签名，未经苹果公证，系统可能阻止打开。若被拦截，请保留安全设置，等待签名版。</p>
+        <p>打开 DMG，把易连拖入「应用程序」。也可下载 ZIP，解压后将应用移到「应用程序」。首次使用时，允许易连访问本地网络。</p>
+        <div class="apple-actions">
+          <a class="button" aria-describedby="mac-note" data-apple-file="EasyLink-macOS.dmg" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.dmg">下载 Mac 开发版 · DMG ↓</a>
+          <a data-apple-file="EasyLink-macOS.zip" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-macOS.zip">备用下载 · ZIP ↓</a>
+        </div>
         <p id="ios-note"><strong>iPhone · iOS 13 及以上</strong>　未签名，<strong>下载后无法直接安装。</strong>开发者需为主应用和分享扩展配置同一团队和共享容器并签名。<a href="https://github.com/EasyLinkLabs/EasyLink/blob/main/NATIVE.md#ios-13-及以上">查看签名步骤</a></p>
-        <a class="button" aria-describedby="ios-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.7.0-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
-        <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.7.0-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
+        <a class="button" aria-describedby="ios-note" data-apple-file="EasyLink-iOS-unsigned.ipa" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/EasyLink-iOS-unsigned.ipa">下载未签名 iOS IPA ↓</a>
+        <p><a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
         <p><strong>用 iPhone 开会</strong>　符合条件的 Mac 可直接用苹果的「连续互通相机」，无需安装易连。摄像头和麦克风可以分开选，也可以同时用。</p>
         <details>
           <summary>怎么在 Mac 上选 iPhone？</summary>
@@ -161,6 +257,7 @@
         <details>
           <summary>如何开启和关闭虚拟摄像头？</summary>
           <p><strong>首次安装</strong>　电脑端打开「音视频预览」，点「安装虚拟摄像头」。Windows 会请求管理员权限。测试组件尚未签名，请核对来源，勿关闭安全防护。</p>
+          <p><strong>组件无法使用</strong>　先退出会议软件，再到「音视频预览」点「更新或修复」。如果系统阻止安装，请保留安全设置，继续在易连内预览。</p>
           <p><strong>手机授权</strong>　提交预览请求前，选中「摄像头」并勾选「允许用作电脑摄像头」。授权仅限本次连接。</p>
           <p><strong>电脑开启</strong>　两端确认并开始预览后，电脑点「开启虚拟摄像头」，再到会议软件里选择 EasyLink Camera。其他有摄像头权限的应用也可能看到画面。</p>
           <p><strong>停止输出</strong>　电脑点「关闭虚拟摄像头」，或手机点「撤销摄像头授权」，即可停止向其他应用发送画面。手机点「停止共享」可结束整个预览。退出预览后，可在电脑端点「卸载组件」。</p>
@@ -188,16 +285,31 @@
         </details>
       </div>
     </section>
-    <section class="wrap progress" id="status" aria-labelledby="progress-title">
+    <section class="wrap guide" id="releases" aria-labelledby="releases-title">
       <div>
-        <h2 id="progress-title">安装与升级须知</h2>
-        <p>请在可信的局域网内试用，并保留原文件。遇到系统安全警告时，请勿关闭安全防护。</p>
-        <p><strong>Android 7.0 及以上（64 位）</strong>　测试包的临时签名可能变化，导致新版无法覆盖安装。卸载易连或清除应用数据会删除收件箱里的文件。</p>
-        <p><strong>安卓升级前先备份。</strong>在旧版「收件箱」里点「另存为」，把要保留的文件逐个保存到手机的「下载」等文件夹，再用系统文件管理器确认副本能打开。如果旧版无法另存，先确认发送方还保留原件。没有其他副本时，请勿卸载或清除数据。</p>
-        <p><strong>Windows x64</strong>　安装包尚未签名，系统可能提示无法验证发布者。</p>
-        <p>Mac 和 iPhone 仅提供开发测试包。<a href="#apple">查看苹果设备说明</a></p>
+        <h2 id="releases-title">版本记录</h2>
+        <p id="release-status" role="status">这里是官网发布时的版本信息。安卓与 Windows 的下载按钮始终指向最新公开测试版。</p>
+        <p><a href="#download" class="button">返回下载 ↑</a></p>
       </div>
-      <a class="button" href="#download">返回下载 <span aria-hidden="true">↑</span></a>
+      <div>
+        <h3>安卓与 Windows · <span data-version>v0.8.0</span></h3>
+        <p id="release-note">新增新手指南与自检，完善安装、升级和卸载提示。官网可按设备推荐安装包。</p>
+        <p><a id="release-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest">查看公开发布说明 ↗</a></p>
+        <h3>苹果设备 · <span data-apple-version>v0.8.0 开发版 1</span></h3>
+        <p id="apple-release-note" hidden></p>
+        <p>Mac 提供 DMG 和 ZIP，均为临时签名，未经公证。iPhone 仅提供开发者自行签名的 IPA。</p>
+        <p><a id="apple-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/apple-v0.8.0-dev.1">查看苹果开发版说明 ↗</a></p>
+        <details class="history">
+          <summary>历史版本与更新说明</summary>
+          <p>建议使用上方的最新版本。安装旧版前，请备份收件箱文件。</p>
+          <ul id="history">
+            <li><a href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/build-15">v0.7.0 · build-15 ↗</a><p>电脑支持文件夹打包发送，安卓可选择预览画质。</p></li>
+            <li><a href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/build-14">v0.6.0 · build-14 ↗</a><p>新增苹果设备开发构建和连续互通相机指南。</p></li>
+            <li><a href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/build-12">v0.5.0 · build-12 ↗</a><p>支持在 Windows 11 上试用安卓手机麦克风。</p></li>
+          </ul>
+          <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases">查看全部发布记录 ↗</a></p>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="wrap">
