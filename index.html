@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0f8425b9">
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="style.css">
-  <script defer src="downloads.js"></script>
+  <script defer src="downloads.js?v=0.8.1"></script>
 </head>
 <body>
   <header class="wrap">
@@ -27,7 +27,7 @@
   <main>
     <section class="hero wrap" aria-labelledby="headline">
       <div>
-        <a class="eyebrow" href="#releases">安卓与 Windows · <span data-version>v0.8.0</span> 测试版 <span aria-hidden="true">↓</span></a>
+        <a class="eyebrow" href="#releases">安卓 <span data-version>v0.8.0</span> · Windows <span data-windows-version>v0.8.1 预览</span> <span aria-hidden="true">↓</span></a>
         <h1 id="headline">手机和电脑，<br><em>轻松</em>传文件。</h1>
         <p>两边装好易连，连同一个 Wi-Fi 或热点就能互传，无需登录。<br class="wide">Windows 11 还可试用安卓手机的<a href="#camera">摄像头</a>和<a href="#microphone">麦克风</a>。</p>
       </div>
@@ -48,7 +48,7 @@
             <h3>Android</h3>
           </div>
           <p class="system">安卓 7.0+ · 64 位</p>
-          <p id="android-note">v0.7 无法直接升级。<br>先<strong>备份收件箱</strong>。</p>
+          <p id="android-note"><span id="android-warning">v0.7 无法直接升级。</span><br>先<strong>备份收件箱</strong>。</p>
           <a class="button" aria-label="下载 Android 测试版 APK" aria-describedby="android-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
             下载 APK <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
@@ -58,9 +58,9 @@
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/></svg>
             <h3>Windows</h3>
           </div>
-          <p class="system">仅限 x64 电脑</p>
+          <p class="system">x64 · <span data-windows-version>v0.8.1 预览</span></p>
           <p id="windows-note">安装包未签名。<br>请保留系统安全设置。</p>
-          <a class="button" aria-label="下载 Windows 测试版 EXE" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
+          <a class="button" aria-label="下载 Windows 测试版 EXE" aria-describedby="windows-note" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/windows-v0.8.1-preview.1/EasyLink-Setup-x64.exe">
             下载 EXE <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           </a>
         </div>
@@ -104,12 +104,13 @@
           <summary>安卓手机怎么安装和升级？</summary>
           <p>先确认手机使用 Android 7.0 或更高版本，支持 ARM64 或 x86_64。下载 APK，打开手机的「下载」文件夹，点安装包，核对来源并按系统提示操作。若系统阻止安装，请保留安全防护。</p>
           <p><strong>升级前先备份。</strong>在旧版「收件箱」里点「另存为」，把文件保存到手机的「下载」等文件夹，再用系统文件管理器确认副本能打开。若旧版无法另存，先确认发送方还保留原件。</p>
-          <p><strong>官网 v0.7.0 与 v0.8.0 的临时签名不同，不能直接覆盖安装。</strong>卸载易连或清除应用数据会删除收件箱文件。没有其他副本时，请勿卸载或清除数据。确认备份都能打开后，如需换版，可以先卸载旧版再安装新版。</p>
+          <p><strong>官网 v0.7.0 和 v0.8.0 使用不同的临时签名。两版之间无法覆盖安装，首次换到固定签名版也需要重新安装。</strong>卸载易连或清除应用数据会删除收件箱文件。没有其他副本时，请勿卸载或清除数据。确认备份都能打开后，如需换版，可以先卸载旧版再安装新版。</p>
         </details>
         <details id="install-windows">
           <summary>Windows 电脑怎么安装和升级？</summary>
           <p>在「设置 → 系统 → 系统信息」查看系统类型，确认使用 x64 处理器。下载 EXE 前核对来源。安装包尚未签名，若系统阻止安装，请勿关闭安全防护。</p>
           <p>先结束传输，退出旧版易连。打开安装程序，核对版本，按提示为当前用户安装或升级。只在可信的专用网络中允许易连通信。安装包不会自动安装摄像头或麦克风组件。</p>
+          <p><strong>在 Windows 11 上开会</strong>　安装时可勾选「启动易连时打开会议设备设置」。以后可从开始菜单打开 EasyLink Meeting Setup，或进入易连的「音视频预览 → 会议设备设置」。点「全部检测」，按需设置<a href="#camera">摄像头</a>或<a href="#microphone">麦克风</a>。检测不会打开手机摄像头或录音。</p>
         </details>
         <details id="install-apple">
           <summary>Mac 和 iPhone 能直接安装吗？</summary>
@@ -123,13 +124,13 @@
         <details>
           <summary>如何检查有没有新版本？</summary>
           <p>从 v0.8 起，点本机名称，打开「本机设置 → 版本与更新」。点「检查更新」会连接 GitHub。发现新版本后，可查看说明或点「跳过此版本」。默认不会在启动时检查，需要时可开启「启动时检查更新」。易连不会自动安装。</p>
-          <p>安卓点「下载并核验」会核对文件和本机签名。若提示签名不同，不能直接覆盖安装，请先另存收件箱文件。Windows 未签名测试版和苹果开发版请回到本页手动下载，保留系统安全设置。</p>
+          <p>安卓点「下载并核验」会核对文件和本机签名。若提示签名不同，不能直接覆盖安装，请先另存收件箱文件。Windows 和苹果设备请直接在本页下载。安装前核对版本，保留系统安全设置。</p>
         </details>
         <details>
           <summary>如何检查安装包是否完整？</summary>
           <p>从本页下载对应系统的校验清单。Windows 可在安装包所在目录打开 PowerShell，运行 <code>Get-FileHash .\EasyLink-Setup-x64.exe</code>。Mac 可在「终端」里输入 <code>shasum -a 256</code> 和一个空格，拖入安装包，再按回车。</p>
           <p>将结果与清单里同名文件的 SHA-256 逐位对照，忽略字母大小写。不一致请勿安装。校验值能帮助检查文件是否完整，不能代替系统的签名验证。</p>
-          <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/SHA256SUMS.txt">安卓和 Windows 校验清单 ↓</a>　<a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">苹果开发包校验清单 ↓</a></p>
+          <p><a href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/SHA256SUMS.txt" id="main-sums">安卓校验清单 ↓</a>　<a id="windows-sums" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/windows-v0.8.1-preview.1/SHA256SUMS.txt">Windows 校验清单 ↓</a>　<a data-apple-file="SHA256SUMS.txt" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.0-dev.1/SHA256SUMS.txt">苹果开发包校验清单 ↓</a></p>
         </details>
         <details>
           <summary>官网如何推荐安装包？</summary>
@@ -256,7 +257,7 @@
         <p><strong>仅限 Windows 11 x64，可选测试。</strong>会议软件兼容性仍待验证。只传文件或在易连里预览，无需安装额外组件。</p>
         <details>
           <summary>如何开启和关闭虚拟摄像头？</summary>
-          <p><strong>首次安装</strong>　电脑端打开「音视频预览」，点「安装虚拟摄像头」。Windows 会请求管理员权限。测试组件尚未签名，请核对来源，勿关闭安全防护。</p>
+          <p><strong>首次安装</strong>　电脑端打开「音视频预览 → 会议设备设置」，点「安装虚拟摄像头」。确认安装时，Windows 会请求管理员权限。测试组件尚未签名，请核对来源，勿关闭安全防护。</p>
           <p><strong>组件无法使用</strong>　先退出会议软件，再到「音视频预览」点「更新或修复」。如果系统阻止安装，请保留安全设置，继续在易连内预览。</p>
           <p><strong>手机授权</strong>　提交预览请求前，选中「摄像头」并勾选「允许用作电脑摄像头」。授权仅限本次连接。</p>
           <p><strong>电脑开启</strong>　两端确认并开始预览后，电脑点「开启虚拟摄像头」，再到会议软件里选择 EasyLink Camera。其他有摄像头权限的应用也可能看到画面。</p>
@@ -268,11 +269,13 @@
           <p>自检在这台电脑上完成，不用开会，也不用麦克风。网页不会上传画面。浏览器可能要求允许本机自检页使用摄像头。完成后请停止自检并关闭虚拟摄像头。</p>
         </details>
         <h3 id="microphone">把安卓手机当作电脑麦克风</h3>
-        <p><strong>仅限 Windows 11 x64，可选测试。</strong>需要自行安装第三方虚拟音频线 VB-CABLE。会议软件兼容性仍待验证。</p>
+        <p><strong>仅限 Windows 11 x64，可选测试。</strong>会议软件需要第三方虚拟音频线 VB-CABLE。只在易连里试听无需安装。</p>
         <details>
           <summary>如何安装和使用虚拟麦克风？</summary>
-          <p><strong>首次安装</strong>　电脑端点「查看安装步骤」，到 <a href="https://vb-audio.com/Cable/">VB-Audio 官网 ↗</a> 下载 Windows 标准版 VB-CABLE。它是非开源软件，易连未捆绑，请遵守厂商许可。核对来源后，按厂商说明以管理员身份安装并重启，保留安全防护。</p>
-          <p><strong>检查设备</strong>　请将 Windows 默认输出和默认通信输出设为耳机或扬声器，不要选 CABLE Input。回到易连点「重新检测」。</p>
+          <p><strong>首次安装</strong>　电脑端打开「音视频预览 → 会议设备设置」。若未安装，点「安装虚拟麦克风」，阅读提示后点「下载并打开安装程序」。易连会从 VB-Audio 的 download.vb-audio.com 下载标准版安装包，核对文件和发布者签名。确认 Windows 管理员提示后，在厂商窗口点「Install Driver」，按提示重启电脑。</p>
+          <p><strong>软件许可</strong>　<a href="https://vb-audio.com/Cable/">VB-CABLE 标准版</a>是 VB-Audio 提供的第三方非开源软件，易连未捆绑。个人使用欢迎<a href="https://shop.vb-audio.com/en/win-apps/11-vb-cable.html">捐赠或购买</a>，专业及机构使用请按<a href="https://vb-audio.com/Services/licensing.htm">厂商许可</a>付费。</p>
+          <p><strong>核验失败</strong>　不要运行未通过核验的文件。请检查网络、系统时间和 Windows 更新，更新易连后再试。请勿关闭安全防护。</p>
+          <p><strong>检查设备</strong>　已装好时无需重复安装。在易连点「打开声音设置」，将 Windows 默认输出和默认通信输出设为耳机或扬声器，不要选 CABLE Input。回到易连点「重新检测」。</p>
           <p><strong>两端授权</strong>　手机提交预览请求前，选「麦克风」，勾选「允许用作电脑麦克风」。两端确认并开始共享后，电脑先关闭「在电脑上试听」，再点「开启虚拟麦克风」。试听和输出不能同时使用。</p>
           <p><strong>会议设置</strong>　在会议软件里把麦克风选为 <strong>CABLE Output (VB-Audio Virtual Cable)</strong>。易连从 CABLE Input 送入声音，其他有权限的应用也可能听到。请勿让其他程序向这条音频线播放声音。</p>
           <p><strong>暂停或关闭</strong>　手机可点「静音」或「取消静音」。电脑点「关闭虚拟麦克风」后，仍可在易连内试听。手机点「撤销麦克风授权」会停止采集声音，同时共享的摄像头可以继续使用。点「停止共享」可结束整个预览。</p>
@@ -288,11 +291,16 @@
     <section class="wrap guide" id="releases" aria-labelledby="releases-title">
       <div>
         <h2 id="releases-title">版本记录</h2>
-        <p id="release-status" role="status">这里是官网发布时的版本信息。安卓与 Windows 的下载按钮始终指向最新公开测试版。</p>
+        <p id="release-status" role="status">这里是官网发布时的版本信息。各平台分开发布，请按设备选择。</p>
         <p><a href="#download" class="button">返回下载 ↑</a></p>
       </div>
       <div>
-        <h3>安卓与 Windows · <span data-version>v0.8.0</span></h3>
+        <div id="windows-release">
+          <h3>Windows · v0.8.1 预览版 1</h3>
+          <p id="windows-note-release">新增会议设备设置入口，可检测并按需安装虚拟摄像头或麦克风。使用前仍需手机单独授权。</p>
+          <p><a id="windows-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/tag/windows-v0.8.1-preview.1">查看 Windows 预览版说明 ↗</a></p>
+        </div>
+        <h3><span id="main-label">安卓</span> · <span data-version>v0.8.0</span></h3>
         <p id="release-note">新增新手指南与自检，完善安装、升级和卸载提示。官网可按设备推荐安装包。</p>
         <p><a id="release-link" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest">查看公开发布说明 ↗</a></p>
         <h3>苹果设备 · <span data-apple-version>v0.8.0 开发版 1</span></h3>

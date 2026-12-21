@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RELEASES = "https://github.com/EasyLinkLabs/EasyLink/releases"
 API = "https://api.github.com/repos/EasyLinkLabs/EasyLink/releases"
 MAIN = ["EasyLink-Android.apk", "EasyLink-Setup-x64.exe", "SHA256SUMS.txt"]
+WIN_TAG = "windows-v0.8.1-preview.1"
 APPLE = ["EasyLink-macOS.dmg", "EasyLink-macOS.zip", "EasyLink-iOS-unsigned.ipa", "SHA256SUMS.txt"]
 
 
@@ -38,19 +39,29 @@ def stage(site):
 
 def release(tag, version, build, day):
     apple = tag.startswith("apple-")
-    return dict(draft=False, prerelease=apple, tag_name=tag,
+    windows = tag.startswith("windows-")
+    return dict(draft=False, prerelease=apple or windows, tag_name=tag,
                 name=f"EasyLink {version} 测试版 · build-{build}",
                 html_url=f"{RELEASES}/tag/{tag}", published_at=f"2026-12-{day:02}T01:00:00Z",
                 body="功能说明\n\n**本轮更新**　更新摘要 <img src=x>\n下一段",
                 assets=[dict(name=name, state="uploaded", size=42,
                              browser_download_url=f"{RELEASES}/download/{tag}/{name}")
-                        for name in (APPLE if apple else MAIN)])
+                        for name in (APPLE if apple else MAIN[1:] if windows else MAIN)])
 
 
-def check_links(page, apple_tag):
+def check_links(page, apple_tag, paired=False):
     assert page.locator(".downloads .button").count() == 4
-    for name in MAIN:
+    for name in (MAIN if paired else [MAIN[0], MAIN[2]]):
         assert page.locator(f'a[href="{RELEASES}/latest/download/{name}"]').count() == 1
+    assert page.locator("#windows-release").is_visible() != paired
+    assert (page.locator("#windows-sums").count() == 0) == paired
+    assert ("Windows" in page.locator("#main-sums").text_content()) == paired
+    assert ("v0.7" in page.locator("#android-warning").text_content()) != paired
+    if not paired:
+        for name in MAIN[1:]:
+            assert page.locator(f'a[href="{RELEASES}/download/{WIN_TAG}/{name}"]').count() == 1
+        assert page.locator("#windows-link").get_attribute("href") == f"{RELEASES}/tag/{WIN_TAG}"
+        assert "v0.8.1 预览" in page.locator("#windows .system").text_content()
     for name in APPLE:
         links = page.locator(f'[data-apple-file="{name}"]').all()
         assert links and all(link.get_attribute("href") ==
@@ -68,9 +79,12 @@ def check_browser(browser, url, site):
     wrong["assets"][0]["browser_download_url"] = "https://example.org/fake"
     incomplete = release("apple-v9.0.1-dev.4", "v9.0.1", 4, 25)
     incomplete["assets"].pop()
+    windows = release(WIN_TAG, "v0.8.1", 17, 22)
+    windows["name"] = "EasyLink Windows v0.8.1 测试版 1 · build-17"
+    old = release("v0.8.0", "v0.8.0", 16, 21)
     rows = [release("build-9", "v0.3.0", 9, 10), current,
             release("build-15", "v0.7.0", 15, 15), preview,
-            release("v0.8.0", "v0.8.0", 16, 21), wrong, incomplete,
+            old, windows, wrong, incomplete,
             dict(current, draft=True), dict(preview, prerelease=False), None]
     responses = {API: rows, API + "/latest": current}
     errors, external, requests = [], [], []
@@ -94,14 +108,34 @@ def check_browser(browser, url, site):
     page.set_default_timeout(8000)
     page.goto(url)
     page.wait_for_function("document.querySelector('[data-version]').textContent==='v0.8.1'")
-    check_links(page, "apple-v0.8.1-dev.2")
+    check_links(page, "apple-v0.8.1-dev.2", paired=True)
     assert "build-17" in page.locator("#release-link").text_content()
     assert page.locator("#release-note").text_content() == "更新摘要 <img src=x>"
     assert page.locator("#release-note img").count() == 0
     assert page.locator("#history a").all_text_contents() == [
-        "v0.8.0 · build-16 ↗", "v0.7.0 · build-15 ↗", "v0.3.0 · build-9 ↗"]
+        "v0.8.1 预览版 1 · Windows ↗", "v0.8.0 · build-16 ↗", "v0.7.0 · build-15 ↗", "v0.3.0 · build-9 ↗"]
     assert sorted(requests) == [(API, "GET", None), (API + "/latest", "GET", None)]
     assert not external
+
+    # Pairing no longer depends on the list endpoint or a single-digit version.
+    responses[API] = None
+    responses[API + "/latest"] = release("v0.10.0", "v0.10.0", 25, 29)
+    page.goto(url + "?newer")
+    page.wait_for_function("document.querySelector('[data-version]').textContent==='v0.10.0'")
+    check_links(page, "apple-v0.8.0-dev.1", paired=True)
+    assert page.locator("#windows .system").text_content() == "x64 · v0.10.0"
+
+    # The site-approved preview overrides the older pair only on Windows.
+    responses[API + "/latest"] = old
+    responses[API] = [old, preview, windows, rows[0]]
+    page.goto(url)
+    page.wait_for_function("document.querySelector('#release-status').textContent.includes('来自 GitHub')")
+    check_links(page, "apple-v0.8.1-dev.2")
+    assert page.locator("#windows-note-release").text_content() == "更新摘要 <img src=x>"
+    assert page.locator("#windows-note-release img").count() == 0
+    assert page.locator("#history a").all_text_contents() == ["v0.3.0 · build-9 ↗"]
+    assert "EasyLink Meeting Setup" in page.locator("#install-windows").text_content()
+    assert page.locator('a[href="https://vb-audio.com/Services/licensing.htm"]').count() == 1
 
     page.locator("details").evaluate_all("items=>items.forEach(item=>item.open=true)")
     for width in (320, 360, 390, 430, 480, 560, 561, 760, 761, 768, 920, 1024, 1280, 1440):
@@ -122,12 +156,18 @@ def check_browser(browser, url, site):
         assert page.url == url + "#" + anchor
 
     # Incomplete or mismatched metadata cannot replace the static download links.
-    responses[API] = [wrong, incomplete]
+    responses[API] = [wrong, incomplete, dict(windows, assets=windows["assets"][:1]),
+                      dict(windows, assets=windows["assets"] * 2), dict(windows, draft=True),
+                      dict(windows, prerelease=False),
+                      dict(windows, assets=[dict(windows["assets"][0], browser_download_url="https://evil.example/"),
+                                            windows["assets"][1]])]
     responses[API + "/latest"] = dict(current, name="EasyLink v0.8.2 测试版 · build-17")
     page.goto(url + "?invalid")
     page.wait_for_function("document.querySelector('#release-status').textContent.includes('未能同步')")
     assert page.locator("[data-version]").first.inner_text() == "v0.8.0"
     check_links(page, "apple-v0.8.0-dev.1")
+    assert "更新摘要" not in page.locator("#windows-note-release").text_content()
+    assert "v0.8.1 预览版 1" in page.locator("#windows-release").text_content()
 
     responses[API] = responses[API + "/latest"] = None
     for ua, touch, expected in [
@@ -164,4 +204,4 @@ if __name__ == "__main__":
             check_browser(chromium, f"http://127.0.0.1:{server.server_port}/EasyLink-Web/", staged)
             chromium.close()
             server.shutdown()
-    print("Passed 14 widths, 7 device profiles, direct and offline links, release sorting and fallbacks.")
+    print("Passed 14 widths, 7 device profiles, direct and offline links, Windows preview and pair handover, release sorting and fallbacks.")
