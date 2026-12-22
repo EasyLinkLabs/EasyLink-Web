@@ -1,0 +1,209 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f9fa;
+  color: #122f36;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 5%;
+}
+header,
+header a,
+nav,
+.tools,
+section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+section {
+  justify-content: space-between;
+}
+header {
+  height: 76px;
+}
+header img {
+  width: 32px;
+}
+a {
+  color: #007966;
+  text-decoration: none;
+  font-weight: 600;
+}
+header a:first-child {
+  font-size: 20px;
+  color: inherit;
+}
+section {
+  background: linear-gradient(115deg, #0a3437, #106759);
+  border-radius: 28px;
+  color: white;
+  padding: 40px 5%;
+  overflow: hidden;
+}
+small {
+  letter-spacing: 0.15em;
+  color: #98ead5;
+}
+h1 {
+  font-size: clamp(29px, 4vw, 48px);
+  margin: 12px 0 4px;
+}
+p {
+  margin: 0;
+}
+.orbit {
+  position: relative;
+  width: 34%;
+  height: 170px;
+  transform: rotate(-15deg);
+  border: 1px solid #b2ffdf4f;
+  border-radius: 50%;
+}
+.orbit img {
+  position: absolute;
+  width: 70%;
+  left: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.orbit img + img {
+  width: 22%;
+  left: 1%;
+  top: 13%;
+}
+.orbit img:last-child {
+  width: 32%;
+  left: 73%;
+  top: 83%;
+}
+button,
+input {
+  font: inherit;
+  border: none;
+  background: white;
+  border-radius: 14px;
+  color: inherit;
+  padding: 10px 15px;
+}
+button {
+  cursor: pointer;
+}
+button:hover,
+input {
+  box-shadow: 0 0 0 1px #9dd9cb;
+}
+button[aria-pressed="true"],
+#random,
+#copy {
+  background: #007966;
+  color: white;
+}
+.tools {
+  margin: 28px 0 16px;
+}
+input {
+  min-width: 0;
+  flex: 1;
+}
+nav {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+nav button {
+  padding: 7px 13px;
+  border-radius: 22px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+#grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 5px;
+  gap: 4px;
+}
+#grid img {
+  width: 94px;
+  height: 94px;
+  transition: 0.25s;
+}
+#grid button:hover img {
+  transform: scale(1.09);
+}
+span,
+#count,
+footer,
+dialog p {
+  color: #57717a;
+  font-size: 13px;
+}
+#count,
+footer,
+dialog p {
+  margin: 20px 0;
+}
+dialog {
+  color: inherit;
+  border: 0;
+  border-radius: 24px;
+  padding: 26px;
+  text-align: center;
+  width: min(92%, 380px);
+}
+dialog::backdrop {
+  background: #011b2480;
+}
+form button {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font-size: 24px;
+}
+dialog img {
+  width: 70%;
+}
+h2 {
+  margin: 4px;
+}
+dialog p {
+  margin-top: 0;
+}
+dialog a {
+  margin-left: 18px;
+}
+@media (max-width: 600px) {
+  .orbit {
+    height: 80px;
+    width: 26%;
+  }
+  section {
+    padding: 25px 5%;
+  }
+  section p {
+    font-size: 12px;
+    max-width: 175px;
+  }
+  .orbit img {
+    width: 120%;
+    left: -12%;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    padding: 6px 10px;
+  }
+}

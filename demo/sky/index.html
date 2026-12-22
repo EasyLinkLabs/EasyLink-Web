@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>易连 · 天体头像图鉴</title>
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="sky.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../"><img src="../../mark.svg" alt="" /> EasyLink</a
+      ><a href="../v2/#receive">体验原型 ↗</a>
+    </header>
+    <main>
+      <section>
+        <div>
+          <small>EASYLINK　 /　 214</small>
+          <h1>天体头像图鉴</h1>
+          <p>从月球到银河系，挑一颗属于你的星。</p>
+        </div>
+        <div class="orbit">
+          <img src="../v2/Saturn.svg" alt="" /><img
+            src="../v2/Moon.svg"
+            alt=""
+          /><img src="../v2/Earth.svg" alt="" />
+        </div>
+      </section>
+      <div class="tools">
+        <input
+          type="search"
+          placeholder="搜索中文或英文名称"
+          aria-label="搜索天体"
+        /><button id="random">随机探索</button>
+      </div>
+      <nav aria-label="分类"></nav>
+      <p id="count" role="status"></p>
+      <div id="grid"></div>
+      <footer>
+        星座连线源自
+        <a href="../v2/avatars/LICENSE.txt">D3 Celestial · Olaf Frohn</a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <img id="large" alt="" />
+      <h2 id="title"></h2>
+      <p id="english"></p>
+      <button id="copy">复制名称</button><a id="save" download>下载 SVG</a>
+    </dialog>
+    <script src="../v2/sky.js"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>
