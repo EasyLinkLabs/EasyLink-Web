@@ -87,7 +87,7 @@ let localLabel, peers;
 function syncNames() {
   const labels = displayNames([name, ...nearbySky.map(([id]) => sky[id])]);
   localLabel = labels[0];
-  peers = nearbySky.map(([, kind], i) => [labels[i + 1], kind]);
+  peers = nearbySky.map(([id, kind], i) => [labels[i + 1], kind, id]);
 }
 syncNames();
 const samples = [
@@ -136,7 +136,14 @@ function sheet(title, body) {
 }
 const actions = (html) => '<div class="actions">' + html + "</div>";
 const primary = (a, t, i) => btn(a, t, i, "primary");
-const art = (k) => '<span class="art ' + k + '"><i></i></span>';
+function art(kind, id) {
+  const [symbol, label] = {
+    phone: ["smartphone", "手机"],
+    laptop: ["laptop", "电脑"],
+    tablet: ["tablet", "平板"],
+  }[kind];
+  return `<span class="art"><img src="${id}.svg" alt=""><span class="device-type ${kind}" role="img" aria-label="${label}" title="${label}">${ico(symbol)}</span></span>`;
+}
 function render(reset = false) {
   const scroll = reset ? 0 : $("main")?.scrollTop || 0;
   phone = mode === 1 || (!mode && narrow.matches);
@@ -173,11 +180,11 @@ function render(reset = false) {
   $("main").scrollTop = scroll;
 }
 function nearby(title, devices, action) {
-  const cards = devices.map(([name, kind], i) => {
+  const cards = devices.map(([name, kind, id], i) => {
     const status = name === peers[0][0] && trusted ? "已信任" : "在线";
     return btn(
       action(i),
-      art(kind) + name + "<small>" + status + "</small>",
+      art(kind, id) + name + "<small>" + status + "</small>",
       "",
       "device",
     );
@@ -349,7 +356,7 @@ function media() {
       "</div>" +
       nearby(
         phone ? "附近电脑" : "附近手机",
-        [[peer, phone ? "laptop" : "phone"]],
+        [peers[phone ? 1 : 0]],
         () => "connect",
       )
     );

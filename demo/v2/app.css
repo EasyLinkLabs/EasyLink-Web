@@ -288,48 +288,36 @@ dialog .choices button {
   border-radius: 50%;
 }
 .art {
+  position: relative;
+  width: 86px;
   height: 86px;
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 4px #162a4c22);
+}
+.device-type {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 6px 6px #063c4426);
+  width: 29px;
+  height: 29px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #0f243622;
 }
-.art i {
-  display: block;
-  width: 34px;
-  height: 68px;
-  border: 3px solid #243036;
-  border-radius: 8px;
-  background:
-    radial-gradient(at 80% 15%, #9df8ed, transparent 54%),
-    linear-gradient(135deg, #06655d, #22c3ac);
-  position: relative;
+.device-type.tablet svg {
+  transform: rotate(90deg);
 }
-.art i:after {
-  content: "";
-  position: absolute;
-  left: 35%;
-  width: 30%;
-  top: 2px;
-  height: 3px;
-  background: #243036;
-  border-radius: 5px;
-}
-.art.tablet i {
-  width: 51px;
-  background: linear-gradient(135deg, #ffdc84, #ed8576, #ffdeb2);
-}
-.art.laptop i {
-  width: 80px;
-  height: 52px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #bce1ff, #667ad9 60%, #de94dd);
-}
-.art.laptop i:after {
-  background: #738991;
-  top: 100%;
-  left: -12%;
-  width: 124%;
-  height: 6px;
+.device-type svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.1;
 }
 .center {
   text-align: center;
@@ -519,7 +507,7 @@ output {
   padding: 6px 0;
 }
 .phone .art {
-  transform: scale(0.82);
+  width: 74px;
   height: 74px;
 }
 .phone .line {
@@ -568,6 +556,7 @@ output {
     font-size: 12px;
   }
   .phone .art {
-    transform: scale(0.75);
+    width: 68px;
+    height: 68px;
   }
 }

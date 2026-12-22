@@ -85,6 +85,8 @@ def check_v2(page, url, width):
     page.fill('#name', '测试 23')
     click('rename', 'mode:0', 'tab:0')
     assert '土星 02' not in page.locator('.devices').inner_text()
+    assert page.locator('.device-type').evaluate_all('(els) => els.map(e=>e.ariaLabel)') == ['手机','电脑','平板']
+    assert page.locator('.art img').evaluate_all('(els) => els.map(e=>e.getAttribute("src"))') == ['Earth.svg','Saturn.svg','Moon.svg']
     card_size = page.locator('.devices .device').first.bounding_box()
     click('photos')
     assert page.locator('#files').get_attribute('accept') == 'image/*,video/*'
