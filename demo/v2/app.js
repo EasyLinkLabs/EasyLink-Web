@@ -145,13 +145,9 @@ function render(reset = false) {
     tab < 2
       ? icon("history", "history", "传输历史")
       : tab === 4
-        ? icon(
-            "theme",
-            document.body.classList.contains("dark") ? "sun" : "moon",
-            "外观",
-          )
+        ? ""
         : icon("prefs", tab === 2 ? "video" : "mic", "参数设置");
-  app.innerHTML = `<nav aria-label="功能">${nav}</nav><main aria-label="${tabs[tab][0]}"><section><header>${tool}</header>${[send, inbox, media, media, settings][tab]()}</section></main>`;
+  app.innerHTML = `<nav aria-label="功能">${nav}</nav><main aria-label="${tabs[tab][0]}"><section>${tool ? `<header>${tool}</header>` : ""}${[send, inbox, media, media, settings][tab]()}</section></main>`;
   $("main").scrollTop = scroll;
 }
 function nearby(title, devices, action) {
