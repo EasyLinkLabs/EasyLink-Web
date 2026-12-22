@@ -164,7 +164,7 @@ def check_browser(browser, url, site):
     responses[API + "/latest"] = dict(current, name="EasyLink v0.8.2 测试版 · build-17")
     page.goto(url + "?invalid")
     page.wait_for_function("document.querySelector('#release-status').textContent.includes('未能同步')")
-    assert page.locator("[data-version]").first.inner_text() == "v0.8.5"
+    assert page.locator("[data-version]").first.inner_text() == "v0.9.7"
     check_links(page, "apple-v0.8.4-dev.1", paired=True)
     assert "更新摘要" not in page.locator("#windows-note-release").text_content()
     assert "v0.8.1 预览版 1" in page.locator("#windows-release").text_content()
