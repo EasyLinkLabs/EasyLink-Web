@@ -42,7 +42,9 @@ let originalAlias = "",
   draftId;
 function randomId(previous) {
   const options = Object.keys(sky).filter(
-    (id) => sky[id] !== previous && !nearbySky.some(([peer]) => peer === id),
+    (id) =>
+      id !== resolveBody(previous || "") &&
+      !nearbySky.some(([peer]) => peer === id),
   );
   return options[Math.floor(Math.random() * options.length)];
 }
@@ -83,6 +85,7 @@ const profile = initialAlias();
 originalAlias = profile.original || "";
 let aliasId = profile.id;
 let name = sky[aliasId] ?? profile.custom;
+aliasId ??= resolveBody(name);
 let localLabel, peers;
 function syncNames() {
   const labels = displayNames([name, ...nearbySky.map(([id]) => sky[id])]);
@@ -136,13 +139,31 @@ function sheet(title, body) {
 }
 const actions = (html) => '<div class="actions">' + html + "</div>";
 const primary = (a, t, i) => btn(a, t, i, "primary");
+function resolveBody(text) {
+  const value = text.trim().toLowerCase();
+  return Object.keys(sky).find(
+    (id) => sky[id] === value || id.toLowerCase() === value,
+  );
+}
+function portrait(id) {
+  if (!Object.hasOwn(sky, id)) return "../../mark.svg";
+  const folder = ["Earth", "Moon", "Saturn"].includes(id) ? "" : "avatars/";
+  return folder + encodeURIComponent(id) + ".svg";
+}
+function avatar(id) {
+  return `<img class="portrait" src="${portrait(id)}" alt="">`;
+}
+function previewName() {
+  draftId = resolveBody($("#name").value);
+  $("#draft-avatar").src = portrait(draftId);
+}
 function art(kind, id) {
   const [symbol, label] = {
     phone: ["smartphone", "手机"],
     laptop: ["laptop", "电脑"],
     tablet: ["tablet", "平板"],
   }[kind];
-  return `<span class="art"><img src="${id}.svg" alt=""><span class="device-type ${kind}" role="img" aria-label="${label}" title="${label}">${ico(symbol)}</span></span>`;
+  return `<span class="art"><img src="${portrait(id)}" alt=""><span class="device-type ${kind}" role="img" aria-label="${label}" title="${label}">${ico(symbol)}</span></span>`;
 }
 function render(reset = false) {
   const scroll = reset ? 0 : $("main")?.scrollTop || 0;
@@ -255,7 +276,7 @@ function confirmSend() {
 function inbox() {
   return `<div class="center">
  <div class="beacon ${receive ? "listening" : ""}"><img src="link.svg" alt="EasyLink"></div>
- ${btn("name", esc(localLabel), "", "identity")}
+ ${btn("name", avatar(aliasId) + esc(localLabel), "", "identity")}
  <p class="${receive ? "online" : ""}">${receive ? "等待接收" : "已停止接收"}</p>
  ${receive ? actions(btn("code", "收件码", "scan-line", "secondary") + primary("offer", "模拟收到文件", "download")) + btn("listen", "停止接收", "", "sub") : primary("listen", "开启接收", "radio")}
  </div>`;
@@ -400,8 +421,8 @@ function settings() {
     '<div class="block">' +
     row(
       "name",
-      esc(localLabel),
-      phone ? "smartphone" : "monitor",
+      avatar(aliasId) + esc(localLabel),
+      "",
       phone ? "Android" : "Windows",
     ) +
     '</div><div class="block"><h3>通用</h3>' +
@@ -551,7 +572,8 @@ function act(key) {
       draftId = aliasId;
       return sheet(
         "设备名称",
-        '<input aria-label="设备名称" id="name" maxlength="24" value="' +
+        `<img id="draft-avatar" class="portrait" src="${portrait(draftId)}" alt="">` +
+          '<input aria-label="设备名称" id="name" maxlength="24" value="' +
           esc(name) +
           '">' +
           (originalAlias
@@ -565,20 +587,26 @@ function act(key) {
     case "shuffle":
       draftId = randomId($("#name").value.trim());
       $("#name").value = sky[draftId];
+      previewName();
       return;
     case "restore":
       draftId = undefined;
       $("#name").value = originalAlias;
+      previewName();
       return;
     case "rename":
       name = $("#name").value.trim() || name;
-      aliasId = sky[draftId] === name ? draftId : undefined;
+      aliasId = resolveBody(name);
       originalAlias = "";
       syncNames();
       try {
         localStorage.setItem(
           aliasKey,
-          JSON.stringify(aliasId ? { id: aliasId } : { custom: name }),
+          JSON.stringify(
+            aliasId && sky[aliasId] === name
+              ? { id: aliasId }
+              : { custom: name },
+          ),
         );
       } catch {
         toast("设备名仅在本次体验中有效");
@@ -651,6 +679,9 @@ function act(key) {
 document.addEventListener("click", (e) => {
   const button = e.target.closest("[data-a]");
   if (button) act(button.dataset.a);
+});
+dialog.addEventListener("input", (event) => {
+  if (event.target.id === "name") previewName();
 });
 $("#files").onchange = (e) => {
   const names = Array.from(e.target.files, (f) => f.name);

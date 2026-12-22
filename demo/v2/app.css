@@ -560,3 +560,24 @@ output {
     height: 68px;
   }
 }
+
+.portrait {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
+.row span:has(.portrait) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#draft-avatar {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 18px;
+}
+.identity {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}

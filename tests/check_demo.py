@@ -66,16 +66,32 @@ def check_v2(page, url, width):
             page.locator(f'[data-a="{key}"]:visible').last.click()
             assert page.evaluate('document.body.scrollWidth <= innerWidth'), (width, key)
     click('tab:1', 'name')
+    if width == 390:
+        results = page.evaluate("""async () => Promise.all(Object.keys(sky).map(async id => {
+            const img = new Image();
+            img.src = portrait(id);
+            await img.decode();
+            return img.src;
+        }))""")
+        assert len(set(results)) == 214
     original = page.locator('#name').input_value()
+    previous = page.get_attribute('#draft-avatar', 'src')
+    click('shuffle', 'close')
+    assert page.get_attribute('.identity img', 'src') == previous
+    click('name')
     click('shuffle')
     alias = page.locator('#name').input_value()
+    avatar = page.get_attribute('#draft-avatar', 'src')
+    assert avatar != previous
     assert alias != original and not any(c.isdigit() for c in alias)
     click('rename')
     page.reload()
     click('tab:4')
     assert page.locator('[data-a="name"]').inner_text().startswith(alias)
+    assert page.get_attribute('[data-a="name"] img', 'src') == avatar
     click('name')
     page.fill('#name', '土星')
+    assert page.get_attribute('#draft-avatar', 'src') == 'Saturn.svg'
     click('rename', 'tab:1')
     assert page.locator('.identity').inner_text() == '土星 01'
     click('mode:1', 'tab:2')
