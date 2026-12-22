@@ -36,7 +36,17 @@ const peers = [
   ["MacBook Air", "laptop"],
   ["iPad mini", "tablet"],
 ];
-const samples = ["海边日落.jpg", "旅行照片.zip", "项目清单.pdf"];
+const samples = [
+  "项目清单.pdf",
+  "旅行照片.zip",
+  "海边日落.jpg",
+  "海边漫步.mp4",
+];
+const choices = () =>
+  '<div class="choices">' +
+  btn("pick", "文件", "file-text") +
+  btn("photos", "媒体", "image") +
+  "</div>";
 const system = matchMedia("(prefers-color-scheme:dark)"),
   narrow = matchMedia("(max-width:760px)");
 let mode = 0,
@@ -124,22 +134,35 @@ function send() {
     )
     .join("");
   return (
+    '<div class="hero"><h2>选择</h2>' +
+    choices() +
+    "</div>" +
     (queue
-      ? `<div class="line"><h2>已选 ${selected.length} 个文件</h2>${btn("pick", "添加", "plus", "accent")}</div>${queue}`
-      : `<div class="hero"><img src="../folder.svg" alt="">${primary("pick", "选择文件", "plus")}<small class="desk">或将文件拖到这里</small></div>`) +
+      ? `<div class="line"><h2>已选 ${selected.length} 个文件</h2>${btn("clear", "清空", "", "sub")}</div>${queue}`
+      : "") +
     `<div class="line"><h2>附近设备</h2>${icon("refresh", "refresh-cw", "刷新设备")}</div><div class="devices">${peers.map(([n, k], i) => btn("peer:" + i, art(k) + n + "<small>" + (!i && trusted ? "已信任" : "在线") + "</small>", "", "device")).join("")}</div>` +
     actions(btn("scan", "扫码发送", "scan-line", "accent"))
   );
 }
-function pick() {
+function pick(photos) {
+  $("#files").accept = photos ? "image/*,video/*" : "";
+  const start = photos ? 2 : 0;
   sheet(
-    "选择文件",
+    photos ? "选择媒体" : "选择文件",
     samples
+      .slice(start, start + 2)
       .map((f, i) =>
-        row("sample:" + i, f, ["image", "folder-open", "file-text"][i], "示例"),
+        row(
+          "sample:" + (start + i),
+          f,
+          ["file-text", "folder-open", "image", "file-video"][start + i],
+          "示例",
+        ),
       )
       .join("") +
-      actions(primary("local", "从本机选择", "plus")) +
+      actions(
+        primary("local", photos ? "选择照片或视频" : "从本机选择", "plus"),
+      ) +
       "<p>仅显示文件名，不上传文件。</p>",
   );
 }
@@ -153,7 +176,7 @@ function add(names) {
   }
 }
 function confirmSend() {
-  if (!selected.length) return pick();
+  if (!selected.length) return sheet("发送到 " + target, choices());
   sheet(
     "确认发送",
     "<p>" +
@@ -165,15 +188,12 @@ function confirmSend() {
   );
 }
 function inbox() {
-  return (
-    `<div class="center">${btn("name", esc(name), "", "secondary")}<h2 class="${receive ? "online" : ""}">${receive ? "等待接收" : "已停止接收"}</h2>${receive ? '<div aria-label="模拟收件码" class="qr">' + Array.from({ length: 441 }, (_, i) => (Math.sin(i * 19 + (i % 7)) > 0 ? "<b></b>" : "<i></i>")).join("") + "</div><small>收件码 · 演示</small>" + primary("offer", "模拟收到文件", "download") + btn("listen", "停止接收", "", "sub") : primary("listen", "开启接收", "radio")}</div>` +
-    row(
-      "received",
-      "已接收的文件",
-      "folder-open",
-      String(jobs.filter((j) => j.incoming && j.progress === 100).length),
-    )
-  );
+  return `<div class="center">
+ <div class="beacon ${receive ? "listening" : ""}"><img src="../../mark.svg" alt="EasyLink"></div>
+ ${btn("name", esc(name), "", "identity")}
+ <p class="${receive ? "online" : ""}">${receive ? "等待接收" : "已停止接收"}</p>
+ ${receive ? actions(btn("code", "收件码", "scan-line", "secondary") + primary("offer", "模拟收到文件", "download")) + btn("listen", "停止接收", "", "sub") : primary("listen", "开启接收", "radio")}
+ </div>`;
 }
 function transfer(incoming) {
   const j = {
@@ -206,8 +226,6 @@ function transfer(incoming) {
       if (state) state.textContent = status(j);
     }
     if (j.progress === 100) {
-      if (dialog.open && dialog.dataset.list === "received" && j.incoming)
-        historyList(true);
       render();
       if (!dialog.open) toast("传输完成");
     }
@@ -244,24 +262,19 @@ function details(i) {
       ),
   );
 }
-function historyList(received) {
+function historyList() {
   const list = jobs
     .map((j, i) =>
-      received && (!j.incoming || j.progress !== 100)
-        ? ""
-        : row(
-            "job:" + i,
-            esc(j.names[0]),
-            j.incoming ? "download" : "upload",
-            status(j),
-          ),
+      row(
+        "job:" + i,
+        esc(j.names[0]),
+        j.incoming ? "download" : "upload",
+        status(j),
+      ),
     )
     .join("");
-  sheet(
-    received ? "已接收的文件" : "传输历史",
-    list || "<p>这里还没有文件</p>",
-  );
-  dialog.dataset.list = received ? "received" : "all";
+  sheet("传输历史", list || "<p>这里还没有文件</p>");
+  dialog.dataset.list = "all";
 }
 function media() {
   const cam = tab === 2,
@@ -338,7 +351,7 @@ function settings() {
     row("help", "使用帮助") +
     row("privacy", "隐私政策") +
     row("update", "检查更新") +
-    row("about", "关于 EasyLink") +
+    row("about", "关于 EasyLink", "", "v0.9.9 · Build 34") +
     "</div>"
   );
 }
@@ -367,9 +380,22 @@ function act(key) {
       return;
     case "refresh":
       return toast("已发现 3 台附近设备");
+    case "clear":
+      selected = [];
+      break;
+    case "code":
+      return sheet(
+        "收件码 · 演示",
+        '<div class="center"><div class="qr">' +
+          Array.from({ length: 441 }, (_, i) =>
+            Math.sin(i * 19 + (i % 7)) > 0 ? "<b></b>" : "<i></i>",
+          ).join("") +
+          "</div></div>",
+      );
+    case "photos":
     case "pick":
-      target = "";
-      return pick();
+      if (!dialog.open) target = "";
+      return pick(a === "photos");
     case "sample":
       return add([samples[i]]);
     case "local":
@@ -406,8 +432,7 @@ function act(key) {
       jobs[i].cancelled = true;
       return details(i);
     case "history":
-    case "received":
-      return historyList(a === "received");
+      return historyList();
     case "job":
       return details(i);
     case "listen":
@@ -536,7 +561,13 @@ document.addEventListener("click", (e) => {
 });
 $("#files").onchange = (e) => {
   const names = Array.from(e.target.files, (f) => f.name);
-  if (names.length) add(names);
+  if (
+    e.target.accept &&
+    Array.from(e.target.files).some((f) => !/^(image|video)\//.test(f.type))
+  ) {
+    dialog.querySelector("p").textContent =
+      "请选择照片或视频，其他类型请使用「文件」。";
+  } else if (names.length) add(names);
   e.target.value = "";
 };
 for (const event of ["dragover", "dragleave", "drop"])

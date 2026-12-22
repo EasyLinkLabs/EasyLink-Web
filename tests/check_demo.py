@@ -65,15 +65,22 @@ def check_v2(page, url, width):
         for key in keys:
             page.locator(f'[data-a="{key}"]:visible').last.click()
             assert page.evaluate('document.body.scrollWidth <= innerWidth'), (width, key)
-    click('pick', 'sample:1', 'peer:0', 'send', 'pause:0', 'pause:0')
+    click('photos')
+    assert page.locator('#files').get_attribute('accept') == 'image/*,video/*'
+    click('sample:2', 'remove:0', 'pick', 'sample:1', 'peer:0', 'send', 'pause:0', 'pause:0')
     page.get_by_text('传输完成', exact=True).wait_for(timeout=6500)
     click('close', 'tab:1', 'offer', 'accept', 'close', 'tab:2', 'connect',
           'pair', 'flip', 'flash', 'audio', 'allow', 'stop', 'tab:3',
           'connect', 'pair', 'mute', 'stop', 'tab:4', 'theme', 'appearance:2')
     assert page.locator('body.dark').count()
-    click('mode:1', 'mode:2', 'mode:0', 'tab:1', 'received')
-    page.get_by_text('旅行照片.zip', exact=True).wait_for(timeout=5000)
-    click('close', 'listen', 'tab:0', 'pick')
+    assert 'v0.9.9' in page.locator('main').inner_text()
+    click('mode:1', 'mode:2', 'mode:0', 'tab:1', 'code', 'close')
+    assert page.locator('.listening').count() and not page.locator('[data-a="received"]').count()
+    click('history')
+    page.locator('dialog [data-a="job:0"]').get_by_text('已完成').wait_for(timeout=5000)
+    click('close', 'listen')
+    assert not page.locator('.listening').count()
+    click('tab:0', 'pick')
     page.locator('#files').set_input_files(dict(name='<b>test.txt',mimeType='text/plain',buffer=b'hello'))
     click('scan', 'peer:1')
     assert '<b>test.txt' in page.locator('dialog').inner_text()

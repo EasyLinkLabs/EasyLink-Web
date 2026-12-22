@@ -199,23 +199,99 @@ p,
 .danger {
   color: #d75252;
 }
-.hero {
-  background:
-    radial-gradient(ellipse at top, var(--paper) -100%, transparent 70%),
-    linear-gradient(125deg, var(--mint), var(--end));
-  border-radius: 28px;
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 18px;
-  gap: 10px;
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
 }
-.hero img {
-  width: 225px;
-  max-width: 70%;
-  margin: -8px auto;
+.choices button {
+  flex-direction: column;
+  gap: 10px;
+  min-height: 142px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 17px;
+}
+.choices button + button {
+  background: color-mix(in srgb, #7297ef 15%, var(--paper));
+  color: light-dark(#325ba2, #b0c9ff);
+}
+body:not(.dark) {
+  color-scheme: light;
+}
+.choices button:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.choices svg {
+  width: 32px;
+  height: 32px;
+}
+.phone .choices button,
+dialog .choices button {
+  min-height: 112px;
+  font-size: 16px;
+}
+.phone .hero {
+  margin-top: 28px;
+}
+.beacon {
+  width: 155px;
+  height: 155px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 28px 0 12px;
+}
+.beacon img {
+  width: 78px;
+  position: relative;
+}
+.beacon:not(.listening) {
+  opacity: 0.5;
+}
+.listening:before,
+.listening:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.listening:after {
+  inset: 14%;
+  background: var(--green);
+  opacity: 0.13;
+}
+.identity {
+  font-size: 22px;
+  padding: 0 12px;
+}
+.center .online {
+  margin-top: -8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .listening:before {
+    animation: breathe 3.4s ease-in-out infinite;
+  }
+  .listening:after {
+    animation: breathe 3.4s 0.2s ease-in-out infinite;
+  }
+  .listening img {
+    animation: breathe 3.4s 0.1s ease-in-out infinite;
+    --shrink: 0.94;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(var(--shrink, 0.82));
+  }
+  50% {
+    transform: scale(1.06);
+  }
 }
 .hero.drag {
   outline: 3px dashed var(--green);
@@ -477,13 +553,6 @@ output {
 }
 .phone h1 {
   font-size: 21px;
-}
-.phone .hero {
-  min-height: 220px;
-  border-radius: 22px;
-}
-.phone .hero img {
-  width: 170px;
 }
 .phone .devices {
   grid-template-columns: repeat(3, 1fr);
