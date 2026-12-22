@@ -300,7 +300,6 @@ function media() {
       (phone ? "手机变成电脑" : "使用手机") +
       label +
       "</h2>" +
-      primary("connect", phone ? "连接电脑" : "连接手机") +
       "</div>" +
       nearby(
         phone ? "附近电脑" : "附近手机",

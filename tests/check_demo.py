@@ -74,6 +74,7 @@ def check_v2(page, url, width):
     for tab in ('tab:2', 'tab:3'):
         click(tab, 'refresh')
         card = page.locator('.devices .device[data-a="connect"]')
+        assert page.locator('[data-a="connect"]').count() == 1
         assert all(abs(card.bounding_box()[k] - card_size[k]) < 1 for k in ('width', 'height'))
         card.click()
         click('pair')
