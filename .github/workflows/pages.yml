@@ -37,6 +37,8 @@ jobs:
           mkdir _site
           cp index.html en.html privacy.html code-signing.html style.css downloads.js mark.svg transfer.svg apple-touch-icon.png _site/
           cp -R demo _site/demo
+          # Keep the V2 shell and its assets on the same revision across cached visits.
+          sed -i -E "s@(app[.](css|js))\"@\1?v=${GITHUB_SHA}\"@g" _site/demo/v2/index.html
           curl --fail --silent --show-error --retry 3 --max-time 30 \
             https://raw.githubusercontent.com/EasyLinkLabs/EasyLink-Docs/dd790a5d68efd773917a5f82a6e89cb198f3efc1/tools/windows/camera-check.html \
             -o _site/EasyLink-Camera-Check.html
