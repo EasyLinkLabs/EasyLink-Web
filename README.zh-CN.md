@@ -4,6 +4,8 @@
 
 EasyLink 易连的简体中文官网。首页提供四个平台的直达下载、安装和升级说明、文件互传指引、音视频预览与 Windows 11 x64 摄像头、麦克风使用说明。苹果设备指南位于 [#apple](https://easylinklabs.github.io/EasyLink-Web/#apple)，明确区分易连的开发构建和苹果系统的连续互通相机。
 
+[体验易连交互原型](https://easylinklabs.github.io/EasyLink-Web/demo/)。文件传输和音视频均为模拟。安装 Playwright 与 Chromium 后运行 `python3 tests/check_demo.py` 验证手机和电脑操作流程。图标来自 [Lucide](demo/lucide-license.txt)。
+
 ## 离线自检
 
 部署时从固定提交下载[摄像头自检页](https://github.com/EasyLinkLabs/EasyLink-Docs/blob/dd790a5d68efd773917a5f82a6e89cb198f3efc1/tools/windows/camera-check.html)，核对 SHA-256 后以 `EasyLink-Camera-Check.html` 提供下载。该页仅在本机文件或本机回环地址启用设备查找，官网不会调用摄像头。更新时同步核对工作流的提交和摘要。本地测试下载入口时，先按工作流把该文件放到与 `index.html` 相同的目录。

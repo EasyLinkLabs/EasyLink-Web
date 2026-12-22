@@ -4,6 +4,8 @@ English · [简体中文](README.zh-CN.md)
 
 The [English website](https://easylinklabs.github.io/EasyLink-Web/en.html) and [Chinese website](https://easylinklabs.github.io/EasyLink-Web/) provide direct downloads and setup instructions for [EasyLink](https://github.com/EasyLinkLabs/EasyLink).
 
+[Try the Chinese UI prototype](https://easylinklabs.github.io/EasyLink-Web/demo/). All transfers and media are simulated. Run `python3 tests/check_demo.py` with Playwright and Chromium for the walkthrough tests. Icons are from [Lucide](demo/lucide-license.txt).
+
 ## Preview locally
 
 Run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory. Open [English](http://127.0.0.1:8080/en.html) or [Simplified Chinese](http://127.0.0.1:8080/). Both pages work without JavaScript.
