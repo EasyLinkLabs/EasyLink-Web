@@ -126,6 +126,18 @@ function render(reset = false) {
   app.innerHTML = `<nav aria-label="功能">${brand + nav}</nav><main><section><header>${title + tool}</header>${[send, inbox, media, media, settings][tab]()}</section></main>`;
   $("main").scrollTop = scroll;
 }
+function nearby(title, devices, action) {
+  const cards = devices.map(([name, kind], i) => {
+    const status = name === peers[0][0] && trusted ? "已信任" : "在线";
+    return btn(
+      action(i),
+      art(kind) + name + "<small>" + status + "</small>",
+      "",
+      "device",
+    );
+  });
+  return `<div class="line"><h2>${title}</h2>${icon("refresh", "refresh-cw", "刷新设备")}</div><div class="devices">${cards.join("")}</div>`;
+}
 function send() {
   const queue = selected
     .map(
@@ -140,7 +152,7 @@ function send() {
     (queue
       ? `<div class="line"><h2>已选 ${selected.length} 个文件</h2>${btn("clear", "清空", "", "sub")}</div>${queue}`
       : "") +
-    `<div class="line"><h2>附近设备</h2>${icon("refresh", "refresh-cw", "刷新设备")}</div><div class="devices">${peers.map(([n, k], i) => btn("peer:" + i, art(k) + n + "<small>" + (!i && trusted ? "已信任" : "在线") + "</small>", "", "device")).join("")}</div>` +
+    nearby("附近设备", peers, (i) => "peer:" + i) +
     actions(btn("scan", "扫码发送", "scan-line", "accent"))
   );
 }
@@ -289,11 +301,12 @@ function media() {
       label +
       "</h2>" +
       primary("connect", phone ? "连接电脑" : "连接手机") +
-      '</div><div class="block"><h3>附近' +
-      (phone ? "电脑" : "手机") +
-      "</h3>" +
-      row("connect", peer, phone ? "laptop" : "smartphone", "在线") +
-      "</div>"
+      "</div>" +
+      nearby(
+        phone ? "附近电脑" : "附近手机",
+        [[peer, phone ? "laptop" : "phone"]],
+        () => "connect",
+      )
     );
   const preview = cam
     ? `<img class="scene ${mirror ? "mirror" : ""} ${flash ? "bright" : ""}" src="../scene.svg" alt="模拟摄像头画面">` +
@@ -379,7 +392,9 @@ function act(key) {
       target = "";
       return;
     case "refresh":
-      return toast("已发现 3 台附近设备");
+      return toast(
+        `已发现 ${app.querySelectorAll(".devices .device").length} 台附近设备`,
+      );
     case "clear":
       selected = [];
       break;

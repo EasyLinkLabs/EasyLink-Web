@@ -65,13 +65,24 @@ def check_v2(page, url, width):
         for key in keys:
             page.locator(f'[data-a="{key}"]:visible').last.click()
             assert page.evaluate('document.body.scrollWidth <= innerWidth'), (width, key)
+    card_size = page.locator('.devices .device').first.bounding_box()
     click('photos')
     assert page.locator('#files').get_attribute('accept') == 'image/*,video/*'
     click('sample:2', 'remove:0', 'pick', 'sample:1', 'peer:0', 'send', 'pause:0', 'pause:0')
     page.get_by_text('传输完成', exact=True).wait_for(timeout=6500)
-    click('close', 'tab:1', 'offer', 'accept', 'close', 'tab:2', 'connect',
-          'pair', 'flip', 'flash', 'audio', 'allow', 'stop', 'tab:3',
-          'connect', 'pair', 'mute', 'stop', 'tab:4', 'theme', 'appearance:2')
+    click('close', 'tab:1', 'offer', 'accept', 'close')
+    for tab in ('tab:2', 'tab:3'):
+        click(tab, 'refresh')
+        card = page.locator('.devices .device[data-a="connect"]')
+        assert all(abs(card.bounding_box()[k] - card_size[k]) < 1 for k in ('width', 'height'))
+        card.click()
+        click('pair')
+        if tab == 'tab:2':
+            click('flip', 'flash', 'audio', 'allow')
+        else:
+            click('mute')
+        click('stop')
+    click('tab:4', 'theme', 'appearance:2')
     assert page.locator('body.dark').count()
     assert 'v0.9.9' in page.locator('main').inner_text()
     click('mode:1', 'mode:2', 'mode:0', 'tab:1', 'code', 'close')
