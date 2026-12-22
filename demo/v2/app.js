@@ -115,8 +115,6 @@ function sheet(title, body) {
 const actions = (html) => '<div class="actions">' + html + "</div>";
 const primary = (a, t, i) => btn(a, t, i, "primary");
 const art = (k) => '<span class="art ' + k + '"><i></i></span>';
-const brand =
-  '<div class="brand"><img src="../../mark.svg" alt="">EasyLink</div>';
 function render(reset = false) {
   const scroll = reset ? 0 : $("main")?.scrollTop || 0;
   phone = mode === 1 || (!mode && narrow.matches);
@@ -143,7 +141,6 @@ function render(reset = false) {
       ),
     )
     .join("");
-  const title = phone && tab === 0 ? brand : "<h1>" + tabs[tab][0] + "</h1>";
   const tool =
     tab < 2
       ? icon("history", "history", "传输历史")
@@ -154,7 +151,7 @@ function render(reset = false) {
             "外观",
           )
         : icon("prefs", tab === 2 ? "video" : "mic", "参数设置");
-  app.innerHTML = `<nav aria-label="功能">${brand + nav}</nav><main><section><header>${title + tool}</header>${[send, inbox, media, media, settings][tab]()}</section></main>`;
+  app.innerHTML = `<nav aria-label="功能">${nav}</nav><main aria-label="${tabs[tab][0]}"><section><header>${tool}</header>${[send, inbox, media, media, settings][tab]()}</section></main>`;
   $("main").scrollTop = scroll;
 }
 function nearby(title, devices, action) {
@@ -177,7 +174,7 @@ function send() {
     )
     .join("");
   return (
-    '<div class="hero"><h2>选择</h2>' +
+    '<div class="hero">' +
     choices() +
     "</div>" +
     (queue
