@@ -368,6 +368,7 @@ function start() {
   go("tasks");
   notify("正在模拟传输");
 }
+const policyLinks = '<div class="group policy-links"><a href="../privacy.html#demo">隐私政策</a><a href="../code-signing.html">代码签名</a><a href="../#how">使用指南</a></div>';
 function settings() {
   return (
     '<div class="panel">' +
@@ -399,7 +400,7 @@ function settings() {
       "恢复初始设备和任务",
       icon("reset", "rotate-ccw", "重置演示"),
     ) +
-    '</div><a class="btn wide" href="../">返回 EasyLink 官网</a>'
+    '</div><a class="btn wide" href="../">返回 EasyLink 官网</a>' + policyLinks
   );
 }
 function setup() {
@@ -722,7 +723,7 @@ document.addEventListener("click", (e) => {
         "EasyLink 交互原型",
         "<p>这是界面体验版。设备、传输、安装和音视频全部模拟。可选本机文件演示，页面只使用文件名和大小，不上传内容。刷新后清空本次操作。</p><p>试试选择文件、暂停再继续，或进入摄像头和麦克风体验配对。</p>" +
           btn("close", "开始体验", "arrow-right", "primary wide") +
-          '<a class="btn wide" href="../">前往官网下载应用</a>',
+          '<a class="btn wide" href="../">前往官网下载应用</a>' + policyLinks,
       );
   }
   render();

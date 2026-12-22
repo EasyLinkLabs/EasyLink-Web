@@ -182,3 +182,15 @@ footer { font-size: 14px; padding: 26px 0; border-top: 1px solid var(--line); co
   html[lang=en] .hero-art { width: 36%; top: 20px; }
   html[lang=en] .hero p { clear: both; }
 }
+
+.demo-links, footer.wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.demo-links { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.demo-links a { display: inline-flex; align-items: center; min-height: 42px; }
+.demo-links .try-demo { gap: 7px; padding: 0 17px; border-radius: 24px; background: #d5f3e6; color: var(--green); }
+.try-demo:hover { background: #bcecd8; text-decoration: none; }
+.policy header { height: auto; min-height: 84px; padding: 12px 0; }
+@media (max-width: 560px) {
+  .demo-links { gap: 2px 12px; font-size: 13px; margin-top: 8px; }
+  .demo-links .try-demo { padding: 0 11px; gap: 4px; }
+  footer.wrap { justify-content: center; padding: 18px 0; }
+}

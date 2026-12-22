@@ -958,3 +958,11 @@ input {
     display: inline-block;
   }
 }
+.policy-links {
+  margin: 16px auto;
+  justify-content: center;
+  gap: 18px;
+  color: var(--teal);
+  font-size: 14px;
+}
+.policy-links a { min-height: 40px; }
