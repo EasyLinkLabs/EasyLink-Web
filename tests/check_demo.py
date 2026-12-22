@@ -59,6 +59,27 @@ def check(page, url, width):
     print(width,'OK')
 
 
+def check_v2(page, url, width):
+    page.goto(url)
+    def click(*keys):
+        for key in keys:
+            page.locator(f'[data-a="{key}"]:visible').last.click()
+            assert page.evaluate('document.body.scrollWidth <= innerWidth'), (width, key)
+    click('pick', 'sample:1', 'peer:0', 'send', 'pause:0', 'pause:0')
+    page.get_by_text('传输完成', exact=True).wait_for(timeout=6500)
+    click('close', 'tab:1', 'offer', 'accept', 'close', 'tab:2', 'connect',
+          'pair', 'flip', 'flash', 'audio', 'allow', 'stop', 'tab:3',
+          'connect', 'pair', 'mute', 'stop', 'tab:4', 'theme', 'appearance:2')
+    assert page.locator('body.dark').count()
+    click('mode:1', 'mode:2', 'mode:0', 'tab:1', 'received')
+    page.get_by_text('旅行照片.zip', exact=True).wait_for(timeout=5000)
+    click('close', 'listen', 'tab:0', 'pick')
+    page.locator('#files').set_input_files(dict(name='<b>test.txt',mimeType='text/plain',buffer=b'hello'))
+    click('scan', 'peer:1')
+    assert '<b>test.txt' in page.locator('dialog').inner_text()
+    print(width, 'V2 OK')
+
+
 root = Path(__file__).resolve().parents[1]
 with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(root))) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
@@ -68,6 +89,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(root))) 
         page = browser.new_page()
         page.on('pageerror', lambda e: errors.append(str(e)))
         check(page, f'http://127.0.0.1:{server.server_port}/demo/', width)
+        check_v2(page, f'http://127.0.0.1:{server.server_port}/demo/v2/', width)
         page.close()
     browser.close()
     server.shutdown()
