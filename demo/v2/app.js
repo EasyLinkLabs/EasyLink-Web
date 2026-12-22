@@ -31,42 +31,65 @@ const tabs = [
   ["麦克风", "mic"],
   ["设置", "settings"],
 ];
-const peers = [
-  ["地球 23", "phone"],
-  ["土星 56", "laptop"],
-  ["月球 87", "tablet"],
+const nearbySky = [
+  ["Earth", "phone"],
+  ["Saturn", "laptop"],
+  ["Moon", "tablet"],
 ];
-const aliasKey = "easylink.demo.v2.alias";
-function planetName(previous = "") {
-  const planets = [
-    "水星",
-    "金星",
-    "地球",
-    "火星",
-    "木星",
-    "土星",
-    "天王星",
-    "海王星",
-    "月球",
-  ];
-  const options = planets.filter(
-    (p) =>
-      !previous.startsWith(p) && !peers.some(([alias]) => alias.startsWith(p)),
+const aliasKey = "easylink.demo.v2.sky";
+const legacyKey = "easylink.demo.v2.alias";
+let originalAlias = "",
+  draftId;
+function randomId(previous) {
+  const options = Object.keys(sky).filter(
+    (id) => sky[id] !== previous && !nearbySky.some(([peer]) => peer === id),
   );
-  const planet = options[Math.floor(Math.random() * options.length)];
-  return planet + " " + (10 + Math.floor(Math.random() * 90));
+  return options[Math.floor(Math.random() * options.length)];
 }
-function initialName() {
-  const generated = planetName();
+function initialAlias() {
+  const fallback = { id: randomId() };
   try {
-    const saved = localStorage.getItem(aliasKey);
-    if (saved?.trim()) return saved.slice(0, 24);
-    localStorage.setItem(aliasKey, generated);
+    const saved = JSON.parse(localStorage.getItem(aliasKey));
+    if (
+      saved &&
+      (Object.hasOwn(sky, saved.id) ||
+        (typeof saved.custom === "string" && saved.custom.trim()))
+    )
+      return saved;
+    const old = localStorage.getItem(legacyKey)?.trim();
+    const match = old?.match(/^(水星|金星|火星|木星|天王星|海王星) [1-9]\d$/);
+    const result = match
+      ? { id: Object.keys(sky).find((k) => sky[k] === match[1]), original: old }
+      : old
+        ? { custom: old }
+        : fallback;
+    localStorage.setItem(aliasKey, JSON.stringify(result));
+    return result;
   } catch {
-    /* Private browsing can disable storage. */
+    return fallback;
   }
-  return generated;
 }
+// Resolve collisions across the entire simulated network, including media-only views.
+function displayNames(names) {
+  const keys = names.map((n) => n.normalize("NFKC").trim().toLowerCase());
+  return names.map((n, i) => {
+    const matches = keys.filter((k) => k === keys[i]);
+    if (matches.length === 1) return n;
+    const rank = keys.slice(0, i + 1).filter((k) => k === keys[i]).length;
+    return n + " " + String(rank).padStart(2, "0");
+  });
+}
+const profile = initialAlias();
+originalAlias = profile.original || "";
+let aliasId = profile.id;
+let name = sky[aliasId] ?? profile.custom;
+let localLabel, peers;
+function syncNames() {
+  const labels = displayNames([name, ...nearbySky.map(([id]) => sky[id])]);
+  localLabel = labels[0];
+  peers = nearbySky.map(([, kind], i) => [labels[i + 1], kind]);
+}
+syncNames();
 const samples = [
   "项目清单.pdf",
   "旅行照片.zip",
@@ -84,7 +107,6 @@ let mode = 0,
   phone,
   tab = location.hash === "#receive" ? 1 : 0,
   theme = 0,
-  name = initialName(),
   receive = tab === 1,
   selected = [],
   target = "",
@@ -226,7 +248,7 @@ function confirmSend() {
 function inbox() {
   return `<div class="center">
  <div class="beacon ${receive ? "listening" : ""}"><img src="link.svg" alt="EasyLink"></div>
- ${btn("name", esc(name), "", "identity")}
+ ${btn("name", esc(localLabel), "", "identity")}
  <p class="${receive ? "online" : ""}">${receive ? "等待接收" : "已停止接收"}</p>
  ${receive ? actions(btn("code", "收件码", "scan-line", "secondary") + primary("offer", "模拟收到文件", "download")) + btn("listen", "停止接收", "", "sub") : primary("listen", "开启接收", "radio")}
  </div>`;
@@ -371,7 +393,7 @@ function settings() {
     '<div class="block">' +
     row(
       "name",
-      esc(name),
+      esc(localLabel),
       phone ? "smartphone" : "monitor",
       phone ? "Android" : "Windows",
     ) +
@@ -519,23 +541,38 @@ function act(key) {
     case "prefs":
       return act(tab === 2 ? "quality" : "noise");
     case "name":
+      draftId = aliasId;
       return sheet(
         "设备名称",
         '<input aria-label="设备名称" id="name" maxlength="24" value="' +
           esc(name) +
           '">' +
+          (originalAlias
+            ? btn("restore", "恢复原名 · " + esc(originalAlias))
+            : "") +
           actions(
             btn("shuffle", "随机换名", "refresh-cw") +
               primary("rename", "保存"),
           ),
       );
     case "shuffle":
-      $("#name").value = planetName($("#name").value);
+      draftId = randomId($("#name").value.trim());
+      $("#name").value = sky[draftId];
+      return;
+    case "restore":
+      draftId = undefined;
+      $("#name").value = originalAlias;
       return;
     case "rename":
       name = $("#name").value.trim() || name;
+      aliasId = sky[draftId] === name ? draftId : undefined;
+      originalAlias = "";
+      syncNames();
       try {
-        localStorage.setItem(aliasKey, name);
+        localStorage.setItem(
+          aliasKey,
+          JSON.stringify(aliasId ? { id: aliasId } : { custom: name }),
+        );
       } catch {
         toast("设备名仅在本次体验中有效");
       }
