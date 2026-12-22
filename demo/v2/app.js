@@ -32,10 +32,41 @@ const tabs = [
   ["设置", "settings"],
 ];
 const peers = [
-  ["小米 14", "phone"],
-  ["MacBook Air", "laptop"],
-  ["iPad mini", "tablet"],
+  ["地球 23", "phone"],
+  ["土星 56", "laptop"],
+  ["月球 87", "tablet"],
 ];
+const aliasKey = "easylink.demo.v2.alias";
+function planetName(previous = "") {
+  const planets = [
+    "水星",
+    "金星",
+    "地球",
+    "火星",
+    "木星",
+    "土星",
+    "天王星",
+    "海王星",
+    "月球",
+  ];
+  const options = planets.filter(
+    (p) =>
+      !previous.startsWith(p) && !peers.some(([alias]) => alias.startsWith(p)),
+  );
+  const planet = options[Math.floor(Math.random() * options.length)];
+  return planet + " " + (10 + Math.floor(Math.random() * 90));
+}
+function initialName() {
+  const generated = planetName();
+  try {
+    const saved = localStorage.getItem(aliasKey);
+    if (saved?.trim()) return saved.slice(0, 24);
+    localStorage.setItem(aliasKey, generated);
+  } catch {
+    /* Private browsing can disable storage. */
+  }
+  return generated;
+}
 const samples = [
   "项目清单.pdf",
   "旅行照片.zip",
@@ -53,7 +84,7 @@ let mode = 0,
   phone,
   tab = location.hash === "#receive" ? 1 : 0,
   theme = 0,
-  name = "易连 3179",
+  name = initialName(),
   receive = tab === 1,
   selected = [],
   target = "",
@@ -290,7 +321,7 @@ function historyList() {
 }
 function media() {
   const cam = tab === 2,
-    peer = phone ? "书房电脑" : "小米 14",
+    peer = peers[phone ? 1 : 0][0],
     label = tabs[tab][0];
   if (live !== tab)
     return (
@@ -426,7 +457,7 @@ function act(key) {
         '<div class="center"><div class="orb actions">' +
           ico("scan-line") +
           "</div>" +
-          primary("peer:1", "模拟识别 MacBook Air") +
+          primary("peer:1", "模拟识别 " + peers[1][0]) +
           "</div>",
       );
     case "send":
@@ -434,7 +465,7 @@ function act(key) {
     case "offer":
       return sheet(
         "收到文件请求",
-        "<p>小米 14 想发送 旅行照片.zip · 368 MB</p>" +
+        `<p>${peers[0][0]} 想发送 旅行照片.zip · 368 MB</p>` +
           actions(btn("close", "拒绝") + primary("accept", "接收")),
       );
     case "accept":
@@ -456,7 +487,7 @@ function act(key) {
       return sheet(
         "确认连接",
         "<p>" +
-          (phone ? "书房电脑" : "小米 14") +
+          peers[phone ? 1 : 0][0] +
           " · 配对码 372 681</p><p>核对两端配对码后，允许共享" +
           tabs[tab][0] +
           "。" +
@@ -500,10 +531,21 @@ function act(key) {
         '<input aria-label="设备名称" id="name" maxlength="24" value="' +
           esc(name) +
           '">' +
-          actions(primary("rename", "保存")),
+          actions(
+            btn("shuffle", "随机换名", "refresh-cw") +
+              primary("rename", "保存"),
+          ),
       );
+    case "shuffle":
+      $("#name").value = planetName($("#name").value);
+      return;
     case "rename":
       name = $("#name").value.trim() || name;
+      try {
+        localStorage.setItem(aliasKey, name);
+      } catch {
+        toast("设备名仅在本次体验中有效");
+      }
       break;
     case "language":
       return sheet("语言", "<p>本次原型提供简体中文。</p>");
@@ -539,7 +581,7 @@ function act(key) {
       return sheet(
         "可信设备",
         trusted
-          ? row("forget", "小米 14", "smartphone", "移除信任")
+          ? row("forget", peers[0][0], "smartphone", "移除信任")
           : "<p>暂无可信设备</p>",
       );
     case "forget":
@@ -548,7 +590,7 @@ function act(key) {
     case "privacy":
       return sheet(
         "隐私政策",
-        '<p>原型仅在当前页面模拟操作。不会上传文件或访问摄像头和麦克风。</p><a class="accent" href="../../privacy.html">查看客户端隐私政策 ↗</a>',
+        '<p>原型将设备名称保存在本浏览器中。不会上传文件或访问摄像头和麦克风。</p><a class="accent" href="../../privacy.html">查看客户端隐私政策 ↗</a>',
       );
     case "help":
       return sheet(
@@ -563,7 +605,7 @@ function act(key) {
     case "about":
       return sheet(
         "EasyLink · 交互原型 V2",
-        '<p>所有设备、传输与音视频均为模拟。刷新后重置体验。</p><a class="accent" href="../">打开 V1 对比 ↗</a>',
+        '<p>所有设备、传输与音视频均为模拟。刷新后仅保留设备名称。</p><a class="accent" href="../">打开 V1 对比 ↗</a>',
       );
   }
   dialog.close();

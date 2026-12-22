@@ -65,6 +65,16 @@ def check_v2(page, url, width):
         for key in keys:
             page.locator(f'[data-a="{key}"]:visible').last.click()
             assert page.evaluate('document.body.scrollWidth <= innerWidth'), (width, key)
+    click('tab:1', 'name')
+    original = page.locator('#name').input_value()
+    click('shuffle')
+    alias = page.locator('#name').input_value()
+    assert alias != original and len(alias.split()[-1]) == 2 and alias.split()[-1].isdigit()
+    click('rename')
+    page.reload()
+    click('tab:4')
+    assert page.locator('[data-a="name"]').inner_text().startswith(alias)
+    click('tab:0')
     card_size = page.locator('.devices .device').first.bounding_box()
     click('photos')
     assert page.locator('#files').get_attribute('accept') == 'image/*,video/*'
