@@ -246,24 +246,12 @@ dialog .choices button {
   margin: 28px 0 12px;
 }
 .beacon img {
-  width: 78px;
-  position: relative;
+  width: 128px;
+  height: 128px;
 }
 .beacon:not(.listening) {
-  opacity: 0.5;
-}
-.listening:before,
-.listening:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--mint);
-}
-.listening:after {
-  inset: 14%;
-  background: var(--green);
-  opacity: 0.13;
+  opacity: 0.45;
+  filter: grayscale(1);
 }
 .identity {
   font-size: 22px;
@@ -273,24 +261,19 @@ dialog .choices button {
   margin-top: -8px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .listening:before {
-    animation: breathe 3.4s ease-in-out infinite;
-  }
-  .listening:after {
-    animation: breathe 3.4s 0.2s ease-in-out infinite;
-  }
   .listening img {
-    animation: breathe 3.4s 0.1s ease-in-out infinite;
-    --shrink: 0.94;
+    animation: breathe 3.6s ease-in-out infinite;
   }
 }
 @keyframes breathe {
   0%,
   100% {
-    transform: scale(var(--shrink, 0.82));
+    transform: scale(0.88);
+    opacity: 0.72;
   }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.08);
+    opacity: 1;
   }
 }
 .hero.drag {

@@ -189,7 +189,7 @@ function confirmSend() {
 }
 function inbox() {
   return `<div class="center">
- <div class="beacon ${receive ? "listening" : ""}"><img src="../../mark.svg" alt="EasyLink"></div>
+ <div class="beacon ${receive ? "listening" : ""}"><img src="link.svg" alt="EasyLink"></div>
  ${btn("name", esc(name), "", "identity")}
  <p class="${receive ? "online" : ""}">${receive ? "等待接收" : "已停止接收"}</p>
  ${receive ? actions(btn("code", "收件码", "scan-line", "secondary") + primary("offer", "模拟收到文件", "download")) + btn("listen", "停止接收", "", "sub") : primary("listen", "开启接收", "radio")}
