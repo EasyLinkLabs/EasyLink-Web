@@ -109,6 +109,14 @@ def check_browser(browser, url, site):
     page.goto(url)
     page.wait_for_function("document.querySelector('[data-version]').textContent==='v0.8.1'")
     check_links(page, "apple-v0.8.1-dev.2", paired=True)
+    assert page.locator(".chain").evaluate("e=>getComputedStyle(e).animationName") == "none"
+    for scheme, background in [('dark','rgb(16, 32, 33)'),('light','rgb(255, 255, 255)')]:
+        page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+        assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor") == background
+        assert page.locator(".chain path").evaluate_all("paths=>new Set(paths.map(p=>getComputedStyle(p).stroke)).size") == 2
+    page.locator('a[href="#camera"]').first.click()
+    assert page.locator('#camera').is_visible()
+    page.evaluate("location.hash='';scrollTo(0,0)")
     assert "build-17" in page.locator("#release-link").text_content()
     assert page.locator("#release-note").text_content() == "更新摘要 <img src=x>"
     assert page.locator("#release-note img").count() == 0
@@ -164,7 +172,7 @@ def check_browser(browser, url, site):
     responses[API + "/latest"] = dict(current, name="EasyLink v0.8.2 测试版 · build-17")
     page.goto(url + "?invalid")
     page.wait_for_function("document.querySelector('#release-status').textContent.includes('未能同步')")
-    assert page.locator("[data-version]").first.inner_text() == "v0.9.7"
+    assert page.locator("[data-version]").first.inner_text() == "v0.11.9"
     check_links(page, "apple-v0.8.4-dev.1", paired=True)
     assert "更新摘要" not in page.locator("#windows-note-release").text_content()
     assert "v0.8.1 预览版 1" in page.locator("#windows-release").text_content()

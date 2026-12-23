@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+  --bg:#fff; --ink:#132e30; --muted:#54696b; --line:#dce6e5;
+  --deep:#10736b; --mint:#17bba5; --accent:#086f64; --on:#fff; --soft:#eff8f6;
+  font: 16px/1.65 system-ui, "PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+@media(prefers-color-scheme:dark) {
+  :root {--bg:#102021;--ink:#edf8f6;--muted:#abc2c0;--line:#2d4344;--deep:#53d9c8;--mint:#99f4df;--accent:#74e0ca;--on:#102021;--soft:#1a3333}
+}
+* {box-sizing:border-box}
+body,p,h1,h2,h3 {margin:0;overflow-wrap:anywhere}
+.wrap {width:min(92%,1000px);margin-inline:auto}
+a {color:var(--accent);text-decoration:none}
+a:hover {text-decoration:underline;text-underline-offset:4px}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+header,nav,.download-links,footer,.download-heading,.platform,.button {display:flex;align-items:center}
+header,.download-heading {justify-content:space-between}
+header {height:72px}
+.brand {font-size:23px;font-weight:750;letter-spacing:-1px;color:inherit}
+small {font-size:15px;letter-spacing:0;color:var(--muted)}
+nav,footer,.download-links {gap:12px 24px;font-size:14px;flex-wrap:wrap}
+nav a,footer a {color:var(--muted)}
+.hero {text-align:center;padding:clamp(26px,5vw,64px) 0}
+.chain {width:clamp(86px,9vw,128px);display:block;margin:auto}
+@media(prefers-reduced-motion:no-preference) {
+  .chain {animation:breathe 1.8s ease-in-out infinite alternate}
+  @keyframes breathe {from{transform:scale(.9);opacity:.82}to{transform:scale(1.05)}}
+}
+h1 {font-size:clamp(28px,4.2vw,52px);line-height:1.25;letter-spacing:-.045em;margin:24px 0 12px}
+p {color:var(--muted)}
+h2 {font-size:20px}
+.download-heading {gap:12px;margin-bottom:14px}
+.download-heading p,.system {font-size:14px}
+.downloads {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.option {padding:24px 18px;display:flex;flex-direction:column;gap:8px}
+.option+.option {border-left:1px solid var(--line)}
+.platform {gap:9px}
+.platform svg {width:23px;fill:currentColor}
+.platform .outline,.arrow {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrow {width:17px}
+.option p {font-size:13px;line-height:1.55}
+.option .system {margin-bottom:4px}
+.option.current .platform {color:var(--accent)}
+.button {justify-content:center;gap:8px;min-height:44px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:600;font-size:15px;margin-top:auto}
+.preview-option .button {background:var(--soft);color:var(--accent)}
+.button:hover {filter:brightness(.92);text-decoration:none}
+.download-links,footer {justify-content:center;padding:22px 0}
+.guides {max-width:780px;margin-block:36px}
+.topic {border-bottom:1px solid var(--line)}
+summary {cursor:pointer;font-weight:600;padding:12px 0}
+.topic>summary {display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:18px;list-style:none}
+.topic>summary::-webkit-details-marker {display:none}
+.topic>summary::after {content:"+";color:var(--accent);font-weight:400;font-size:22px}
+.topic[open]>summary::after {content:"−"}
+.topic section,.topic .wrap {width:100%;padding-bottom:12px}
+.topic p,#releases p {margin-bottom:12px;font-size:15px}
+.topic h3,#releases h3 {margin:20px 0 8px;font-size:16px}
+.topic .button,#releases .button {display:inline-flex;padding:0 16px}
+.topic svg {max-width:100%}
+ol,ul {padding-left:1.5em}
+footer {border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:800px){
+  .downloads {grid-template-columns:repeat(2,1fr)}
+  .option:nth-child(odd){border-left:none}
+  .option:nth-child(n+3){border-top:1px solid var(--line)}
+  .option {padding:14px;gap:5px}
+  .hero {padding:22px 0 30px}
+  .hero p {font-size:14px}
+  .download-heading {flex-direction:column;gap:2px;text-align:center}
+  .download-heading h2 {font-size:17px}
+  .platform {gap:6px;font-size:14px}
+  .platform svg {width:19px}
+  .download-links,footer {gap:8px 16px}
+}
+@media(max-width:480px){
+  header {height:56px}
+  nav {gap:12px;font-size:13px}
+  .brand {font-size:20px}
+  .brand small {display:none}
+  .option {padding:12px 8px}
+  .option p {font-size:12px}
+  .button {font-size:14px}
+  .hero h1 {font-size:clamp(24px,6.6vw,30px)}
+  .chain {width:76px}
+  h1 {margin:16px 0 8px}
+}

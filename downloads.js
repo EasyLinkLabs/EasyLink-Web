@@ -116,6 +116,7 @@
       byId('main-label').textContent = '安卓与 Windows';
     } else if (preview) {
       byId("windows-release").hidden = false;
+      byId("releases").open = true;
       byId("windows-sums").hidden = false;
       byId("main-sums").textContent = "安卓校验清单 ↓";
       byId("main-label").textContent = "安卓";
