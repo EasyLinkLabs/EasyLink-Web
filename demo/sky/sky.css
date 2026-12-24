@@ -1,209 +1,60 @@
-* {
-  box-sizing: border-box;
+main { max-width:1240px; --soft:color-mix(in srgb,var(--ink) 6%,transparent); --edge:color-mix(in srgb,var(--ink) 16%,transparent) }
+.sky { position:relative; padding:24px 0 36px; isolation:isolate }
+.sky img { position:absolute; z-index:-1; width:18%; left:5%; top:-12% }
+.sky img:nth-of-type(2) { left:auto; right:9%; width:11%; top:5% }
+.sky img:last-child { left:auto; right:5%; width:4%; top:58% }
+.sky h1 { font-size:clamp(40px,5vw,72px) }
+.sky p { font-size:clamp(15px,1.5vw,21px) }
+.tools,.tools label,#random,#filters,footer { display:flex; align-items:center; justify-content:center; gap:12px }
+.tools { max-width:610px; margin:auto }
+.tools label { min-width:0; flex:1; border:1px solid var(--edge); border-radius:32px; background:var(--soft); padding:0 18px }
+.tools label:focus-within { border-color:var(--accent) }
+.tools svg { width:20px; flex:none; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round }
+input,button { font:inherit }
+input[type=search] { width:100%; min-width:0; color:inherit; background:none; border:0; height:50px; outline:none }
+input::placeholder { color:var(--muted) }
+#random,#copy,#save { border-radius:40px; padding:0 22px; font-weight:650; background:var(--accent); color:var(--on); height:52px }
+#random:disabled { opacity:.5; cursor:default }
+#filters { margin:26px auto 18px; flex-wrap:wrap; gap:6px }
+#filters button { color:var(--muted); border-radius:25px; padding:9px 16px }
+#filters [aria-pressed=true] { background:color-mix(in srgb,var(--accent) 15%,transparent); color:var(--accent); font-weight:650 }
+#count { font-size:14px; margin-bottom:16px }
+#grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px 4px }
+#grid button { padding:18px 4px; min-width:0; border-radius:24px; overflow-wrap:anywhere }
+#grid img { width:76%; max-width:120px; aspect-ratio:1; display:block; margin:0 auto 12px }
+#grid b { font-size:18px }
+#grid span { display:block; font-size:14px; margin-top:4px; color:var(--muted) }
+#grid button:hover,#filters button:hover { background:var(--soft) }
+footer { margin-top:44px; font-size:13px; flex-wrap:wrap; color:var(--muted); gap:24px }
+footer a:hover { color:var(--accent) }
+dialog { background:var(--bg); color:var(--ink); width:min(92%,420px); border:0; border-radius:30px; padding:38px 12px 28px; text-align:center; overflow-wrap:anywhere }
+dialog::backdrop { background:#031012a8; backdrop-filter:blur(6px) }
+form button { font-size:28px; position:absolute; top:10px; right:10px; width:44px; height:44px }
+#large { width:62%; aspect-ratio:1 }
+#english { margin:4px 0 24px; font-size:16px }
+#copy,#save { display:inline-flex; align-items:center; padding:0 15px; font-size:14px; height:46px }
+#copy { background:var(--soft); color:var(--ink); margin-right:8px }
+@media(prefers-reduced-motion:no-preference) {
+  #grid img { transition:transform .25s }
+  #grid button:hover img { transform:scale(1.08) }
 }
-body {
-  margin: 0;
-  background: #f6f9fa;
-  color: #122f36;
-  font:
-    16px/1.5 system-ui,
-    sans-serif;
+@media(max-width:740px) {
+  main { padding-top:12px }
+  .sky { padding:18px 0 24px }
+  .sky img:first-child { left:0; top:6% }
+  .sky img:nth-of-type(2) { top:14%; right:6% }
+  .sky img:last-child { top:33%; right:1% }
+  .sky h1 { font-size:clamp(30px,8.8vw,44px) }
+  .tools { gap:6px }
+  .tools label { padding:0 10px; gap:5px }
+  #random { padding:0 14px; font-size:14px; gap:6px }
+  #filters { margin:18px 0 10px; gap:3px }
+  #filters button { padding:9px 11px; font-size:14px }
+  #grid { grid-template-columns:repeat(auto-fill,minmax(94px,1fr)); gap:4px }
+  #grid b { font-size:15px }
+  #grid span { font-size:12px }
 }
-header,
-main {
-  max-width: 1180px;
-  margin: auto;
-  padding: 0 5%;
-}
-header,
-header a,
-nav,
-.tools,
-section {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-header,
-section {
-  justify-content: space-between;
-}
-header {
-  height: 76px;
-}
-header img {
-  width: 32px;
-}
-a {
-  color: #007966;
-  text-decoration: none;
-  font-weight: 600;
-}
-header a:first-child {
-  font-size: 20px;
-  color: inherit;
-}
-section {
-  background: linear-gradient(115deg, #0a3437, #106759);
-  border-radius: 28px;
-  color: white;
-  padding: 40px 5%;
-  overflow: hidden;
-}
-small {
-  letter-spacing: 0.15em;
-  color: #98ead5;
-}
-h1 {
-  font-size: clamp(29px, 4vw, 48px);
-  margin: 12px 0 4px;
-}
-p {
-  margin: 0;
-}
-.orbit {
-  position: relative;
-  width: 34%;
-  height: 170px;
-  transform: rotate(-15deg);
-  border: 1px solid #b2ffdf4f;
-  border-radius: 50%;
-}
-.orbit img {
-  position: absolute;
-  width: 70%;
-  left: 10%;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.orbit img + img {
-  width: 22%;
-  left: 1%;
-  top: 13%;
-}
-.orbit img:last-child {
-  width: 32%;
-  left: 73%;
-  top: 83%;
-}
-button,
-input {
-  font: inherit;
-  border: none;
-  background: white;
-  border-radius: 14px;
-  color: inherit;
-  padding: 10px 15px;
-}
-button {
-  cursor: pointer;
-}
-button:hover,
-input {
-  box-shadow: 0 0 0 1px #9dd9cb;
-}
-button[aria-pressed="true"],
-#random,
-#copy {
-  background: #007966;
-  color: white;
-}
-.tools {
-  margin: 28px 0 16px;
-}
-input {
-  min-width: 0;
-  flex: 1;
-}
-nav {
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-nav button {
-  padding: 7px 13px;
-  border-radius: 22px;
-}
-#grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-}
-#grid button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 5px;
-  gap: 4px;
-}
-#grid img {
-  width: 94px;
-  height: 94px;
-  transition: 0.25s;
-}
-#grid button:hover img {
-  transform: scale(1.09);
-}
-span,
-#count,
-footer,
-dialog p {
-  color: #57717a;
-  font-size: 13px;
-}
-#count,
-footer,
-dialog p {
-  margin: 20px 0;
-}
-dialog {
-  color: inherit;
-  border: 0;
-  border-radius: 24px;
-  padding: 26px;
-  text-align: center;
-  width: min(92%, 380px);
-}
-dialog::backdrop {
-  background: #011b2480;
-}
-form button {
-  position: absolute;
-  right: 8px;
-  top: 6px;
-  font-size: 24px;
-}
-dialog img {
-  width: 70%;
-}
-h2 {
-  margin: 4px;
-}
-dialog p {
-  margin-top: 0;
-}
-dialog a {
-  margin-left: 18px;
-}
-@media (max-width: 600px) {
-  .orbit {
-    height: 80px;
-    width: 26%;
-  }
-  section {
-    padding: 25px 5%;
-  }
-  section p {
-    font-size: 12px;
-    max-width: 175px;
-  }
-  .orbit img {
-    width: 120%;
-    left: -12%;
-  }
-  nav {
-    gap: 5px;
-  }
-  nav button {
-    padding: 6px 10px;
-  }
+@media(max-width:1050px) {
+  html:lang(en) .sky h1 { font-size:clamp(26px,7.6vw,56px) }
+  .sky img:first-child { left:0 }
 }

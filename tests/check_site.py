@@ -26,6 +26,7 @@ def stage(site):
     workflow = (ROOT / ".github/workflows/pages.yml").read_text()
     for name in re.search(r"cp (.+) _site/", workflow)[1].split():
         shutil.copyfile(ROOT / name, site / name)
+    shutil.copytree(ROOT / "demo", site / "demo")
     for tool in ["Camera", "Microphone"]:
         source = ROOT.parent / "EasyLink-Docs/tools/windows" / f"{tool.lower()}-check.html"
         name = f"EasyLink-{tool}-Check.html"
@@ -41,7 +42,7 @@ def check_browser(browser, url, site):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
-    assert page.locator("nav > *").count() == 3
+    assert page.locator("nav > *").count() == 4
     assert page.locator("nav a").evaluate_all("a=>a.map(x=>x.getAttribute('href'))") == [
         "demo/sky/", "https://github.com/EasyLinkLabs/EasyLink"]
     assert page.locator(".features section").count() == 3
@@ -69,6 +70,23 @@ def check_browser(browser, url, site):
     assert "?lang=en" in page.url
     page.goto(url)
     assert page.locator("html").get_attribute("lang") == "zh-CN"
+    page.emulate_media(color_scheme="light")
+    page.locator("#theme").click()
+    page.locator("nav a").first.click()
+    assert page.locator("html.dark nav .github").count()
+    assert page.locator("#grid button").count() == 214
+    for width in (320, 390, 768, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("input").fill("地球")
+    page.locator("#language").click()
+    page.locator("#random").click()
+    assert page.locator("#title").inner_text() == "Earth"
+    assert page.locator("#save").get_attribute("download") == "Earth.svg"
+    page.keyboard.press("Escape")
+    page.locator("#theme").click()
+    page.locator(".brand").click()
+    assert page.locator("html.dark").count() == 0
     assert not errors, errors
     page.close()
     page = browser.new_page(java_script_enabled=False)
