@@ -47,8 +47,10 @@ def check_browser(browser, url, site):
     assert page.locator(".features section").count() == 3
     assert not page.locator("footer,details,.system,#device-hint").count()
     assert page.locator(".chain").evaluate("e=>getComputedStyle(e).animationName") == "none"
-    direct = [f"{RELEASES}/latest/download/{name}" for name in MAIN[:2]]
-    direct += [f"{RELEASES}/download/apple-v0.8.4-dev.1/{name}" for name in APPLE if name.endswith((".dmg", ".ipa"))]
+    assert page.locator(".brand .chain path").count() == 3
+    assert page.locator(".features .art").count() == 3
+    assert (site / "features.webp").is_file()
+    direct = [f"{RELEASES}/latest/download/{name}" for name in reversed(MAIN[:2])]
     page.evaluate("window.samePage=true")
     for lang in ("zh-CN", "en"):
         assert page.locator("html").get_attribute("lang") == lang

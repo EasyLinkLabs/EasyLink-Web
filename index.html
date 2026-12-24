@@ -8,12 +8,17 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="mark.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="home.css?v=3">
-  <script defer src="downloads.js?v=3"></script>
+  <link rel="stylesheet" href="home.css?v=4">
+  <script defer src="downloads.js?v=4"></script>
+  <script defer src="brand.js?v=4"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="./">EasyLink</a>
+    <a class="brand" href="./"><svg class="chain" viewBox="25 25 250 250" fill="none" stroke-linecap="round" stroke-width="30" aria-hidden="true">
+        <g><path stroke="var(--deep)" d="M136 107 164 79C201 42 258 99 221 136L193 164"/>
+        <path stroke="var(--mint)" d="M107 136 79 164C42 201 99 258 136 221L164 193"/>
+        <path stroke="var(--mint)" stroke-width="23" d="M131 169 169 131"/>
+      </g></svg>EasyLink</a>
     <nav>
       <a href="demo/sky/" title="天体图鉴" aria-label="天体图鉴" data-label="Celestial atlas">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M4.6 12.8C-4 22 24 13 22 7.5Q21 6 18 6.9"/></svg>
@@ -28,74 +33,39 @@
   </header>
   <main>
     <div class="hero">
-      <svg class="chain" viewBox="50 50 200 200" fill="none" stroke-linecap="round" stroke-width="30" aria-hidden="true">
-        <path stroke="var(--deep)" d="M136 107 164 79C201 42 258 99 221 136L193 164"/>
-        <path stroke="var(--mint)" d="M107 136 79 164C42 201 99 258 136 221L164 193"/>
-        <path stroke="var(--mint)" stroke-width="23" d="M131 169 169 131"/>
-      </svg>
-      <h1 data-en="Your phone and computer, connected">手机和电脑，轻松互联</h1>
-    </div>
-    <div class="features">
-      <section id="files">
-        <svg viewBox="0 0 128 84" aria-hidden="true">
-          <rect x="12" y="17" width="32" height="54" rx="6" class="surface"/>
-          <path d="M25 64h6"/>
-          <rect x="64" y="14" width="54" height="40" rx="5" class="surface"/>
-          <path d="M91 54v10m-12 0h24"/>
-          <g class="send"><path d="M38 33h36m-7-7 7 7-7 7"/></g>
-          <g class="return"><path d="M73 48H37m7-7-7 7 7 7"/></g>
-        </svg>
-        <h2 data-en="File transfer">文件互传</h2>
-        <p data-en="Send photos, videos and files over Wi-Fi.">同一网络下，照片、视频和文件双向传送。</p>
-      </section>
-      <section id="camera">
-        <svg viewBox="0 0 128 84" aria-hidden="true">
-          <path class="surface" d="M25 32q0-7 7-7h13l6-9h26l6 9h13q7 0 7 7v31q0 7-7 7H32q-7 0-7-7Z"/>
-          <circle cx="64" cy="46" r="18"/>
-          <circle class="focus" cx="64" cy="46" r="10"/>
-          <circle cx="92" cy="34" r="2" class="dot"/>
-        </svg>
-        <h2 data-en="Webcam">手机摄像头</h2>
-        <p data-en="Use your Android camera for video calls on Windows.">用安卓手机的镜头参加 Windows 视频会议。</p>
-      </section>
-      <section id="microphone">
-        <svg viewBox="0 0 128 84" aria-hidden="true">
-          <rect x="52" y="10" width="24" height="40" rx="12" class="surface"/>
-          <path d="M43 39a21 21 0 0 0 42 0M64 60v12m-12 0h24"/>
-          <g class="wave"><path d="M14 36v8m100-8v8"/><path d="M23 26v28m82-28v28"/><path d="M32 32v16m64-16v16"/></g>
-        </svg>
-        <h2 data-en="Microphone">手机麦克风</h2>
-        <p data-en="Use your Android phone as a live mic on Windows.">让安卓手机为 Windows 电脑实时收音。</p>
-      </section>
-    </div>
-    <section id="download">
-      <h2 data-en="Download EasyLink">下载 EasyLink</h2>
-      <div class="downloads">
+      <h1 data-en="Your phone and computer, connected">手机和电脑，轻松相连</h1>
+      <p data-en="One network. No account needed.">同一网络，无需登录。</p>
+      <div id="download" class="downloads">
+        <a class="button" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/></svg>
+          <span data-en="Download for Windows">下载 Windows</span>
+        </a>
         <a class="button" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Android.apk">
           <svg viewBox="0 0 32 32" aria-hidden="true">
               <path fill-rule="evenodd" d="M1 23a15 15 0 0 1 30 0ZM10 18a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Zm15 0a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z"/>
               <path d="M10 11 6 4m16 7 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-          <span>Android</span><small>APK</small>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-        </a>
-        <a class="button" href="https://github.com/EasyLinkLabs/EasyLink/releases/latest/download/EasyLink-Setup-x64.exe">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zm14 0h12v12H17zM3 17h12v12H3zm14 0h12v12H17z"/></svg>
-          <span>Windows</span><small>EXE</small>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-        </a>
-        <a class="button" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.4-dev.1/EasyLink-macOS.dmg">
-          <svg class="outline" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="20" rx="3"/><path d="M3 19h26M13 24l-1 4m7-4 1 4M9 28h14"/></svg>
-          <span>Mac</span><small>DMG</small>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-        </a>
-        <a class="button" href="https://github.com/EasyLinkLabs/EasyLink/releases/download/apple-v0.8.4-dev.1/EasyLink-iOS-unsigned.ipa">
-          <svg class="outline" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M14 6h4m-5 20h6"/></svg>
-          <span>iPhone</span><small>IPA</small>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          <span data-en="Download for Android">下载 Android</span>
         </a>
       </div>
-    </section>
+    </div>
+    <div class="features">
+      <section id="files">
+        <div class="art" aria-hidden="true"></div>
+        <h2 data-en="File transfer">文件互传</h2>
+        <p data-en="Send photos, videos and files both ways.">照片、视频和文件，双向传输</p>
+      </section>
+      <section id="camera">
+        <div class="art" aria-hidden="true"></div>
+        <h2 data-en="Webcam">手机摄像头</h2>
+        <p data-en="Join video calls with your phone’s camera.">用手机镜头参加视频会议</p>
+      </section>
+      <section id="microphone">
+        <div class="art" aria-hidden="true"></div>
+        <h2 data-en="Microphone">手机麦克风</h2>
+        <p data-en="Use your phone as a PC microphone.">让电脑用上手机麦克风</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>

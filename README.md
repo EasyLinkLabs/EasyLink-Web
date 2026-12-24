@@ -12,6 +12,6 @@ Run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory. Open [Engl
 
 ## Downloads and deployment
 
-Android and Windows use GitHub’s latest release links. Update the pinned Apple developer links and tests when promoting a new Apple build. The legacy English URL redirects to the same homepage.
+Android and Windows use GitHub’s latest release links. The legacy English URL redirects to the same homepage.
 
 Install Python Playwright and Chromium, then run `python3 tests/check_site.py` to check local layouts, language switching and download links. The [Pages workflow](.github/workflows/pages.yml) stages public files and verifies the checksums of the standalone Windows test pages before deployment.

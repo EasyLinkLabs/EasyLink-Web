@@ -14,6 +14,6 @@
 
 ## 版本与下载
 
-Android 和 Windows 下载链接指向 GitHub 最新正式版。Mac 和 iPhone 指向指定的开发预览版，更新时同步修改首页和测试。旧版英文地址跳转至同一首页的英文状态。
+Android 和 Windows 下载链接指向 GitHub 最新正式版。
 
 安装 Playwright 和 Chromium 后运行 `python3 tests/check_site.py`，验证布局、主题、语言切换和下载链接。

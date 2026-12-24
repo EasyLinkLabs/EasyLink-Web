@@ -1,4 +1,5 @@
 (() => {
+  if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
   const toggle = document.getElementById('language');
   const url = new URL(location.href);
   const requested = url.searchParams.get('lang');
