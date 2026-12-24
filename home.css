@@ -60,7 +60,8 @@ h2 { margin-top:14px; font-size:clamp(23px,2.45vw,40px) }
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   #files:hover .art { animation:lift 1.6s ease-in-out infinite }
-  #camera:hover .art::after { content:""; position:absolute; inset:32% 36% 40%; border:2px solid #88ffce; border-radius:50%; animation:focus 1.6s infinite }
+  #camera .art { transition:transform .28s ease-out }
+  #camera:hover .art { transform:translateY(-4px) }
   #microphone .art { background:none }
   #microphone .art::before,#microphone .art::after { content:""; position:absolute; inset:0; background:url(features.webp) right center/300% 100%; clip-path:inset(0 25%) }
   #microphone .art::after { clip-path:polygon(0 0,25% 0,25% 99%,75% 99%,75% 0,100% 0,100% 100%,0 100%); transform-origin:50% 38% }
@@ -68,7 +69,6 @@ h2 { margin-top:14px; font-size:clamp(23px,2.45vw,40px) }
 }
 @keyframes pulse { to { transform:scaleY(.45) } }
 @keyframes lift { 50% { transform:translateY(-5%) rotate(-3deg) } }
-@keyframes focus { from { transform:scale(1.15); opacity:0 } 45% { opacity:.65 } to { transform:scale(.5); opacity:0 } }
 @media(min-width:741px) and (max-height:900px) {
   header { padding:14px 0 }
   main { padding:3vh 0 20px }
